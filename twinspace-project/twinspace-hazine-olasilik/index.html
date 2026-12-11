@@ -671,10 +671,10 @@ en: {
 /* ---------------- CONSTANTS & STATE ---------------- */
 const SCHOOLS = [
   { id: 1, password: "okul1", groups: [1, 2, 3] },
-  { id: 2, password: "okul2", groups: [4, 5, 6] },
-  { id: 3, password: "okul3", groups: [7, 8, 9] },
-  { id: 4, password: "okul4", groups: [10, 11, 12] },
-  { id: 5, password: "okul5", groups: [13, 14] }
+  { id: 2, password: "okul2", groups: [4, 5] },
+  { id: 3, password: "okul3", groups: [6, 7, 8, 9] },
+  { id: 4, password: "okul4", groups: [10] },
+  { id: 5, password: "okul5", groups: [11, 12, 13, 14] }
 ];
 const GROUPS = [];
 SCHOOLS.forEach(s => s.groups.forEach(gid => GROUPS.push({ id: gid, schoolId: s.id })));
@@ -728,7 +728,16 @@ function esc(v) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
 }
-function schoolName(sid) { return lang === "tr" ? "Okul " + sid : "School " + sid; }
+function schoolName(sid) {
+  const names = {
+    1: { tr: "Çınar Anadolu Lisesi", en: "Çınar High School" },
+    2: { tr: "Lycée Louis Armand", en: "Lycée Louis Armand" },
+    3: { tr: "Kocaeli Fen Lisesi", en: "Kocaeli Science High School" },
+    4: { tr: "Eskişehir 19 Mayıs Anadolu Lisesi", en: "Eskişehir 19 Mayıs High School" },
+    5: { tr: "Gravina High School", en: "Gravina High School" }
+  };
+  return (names[sid] || { tr: "Okul " + sid, en: "School " + sid })[lang];
+}
 function groupSchool(gid) { return SCHOOL_OF[gid]; }
 function schoolMeta(sid) { return SCHOOLS.find(s => s.id === sid); }
 function canEdit(gid) {
@@ -2020,6 +2029,17 @@ function printCert() {
 function boot() {
   applyTheme();
   applyStatic();
+  // URL parametresinden okul ID'sini al ve otomatik seç
+  if (!auth) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const schoolFromUrl = urlParams.get('school');
+    if (schoolFromUrl) {
+      const sid = Number(schoolFromUrl);
+      if (schoolMeta(sid)) {
+        loginSchoolId = sid;
+      }
+    }
+  }
   if (auth) {
     if (auth.role !== "school" || !auth.schoolId || !schoolMeta(auth.schoolId)) {
       auth = null;
