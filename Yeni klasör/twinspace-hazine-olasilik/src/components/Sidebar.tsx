@@ -190,7 +190,7 @@ export function Sidebar({ lang, setLang, auth }: SidebarProps) {
                   {auth?.schoolName?.charAt(0) || "?"}
                 </span>
               </div>
-              <div className={isCollapsed ? "hidden" : "block"} className="min-w-0 flex-1">
+              <div className={`${isCollapsed ? "hidden" : "block"} min-w-0 flex-1`}>
                 <p className="text-xs font-medium truncate">
                   {auth?.schoolName || "Kullanıcı"}
                 </p>

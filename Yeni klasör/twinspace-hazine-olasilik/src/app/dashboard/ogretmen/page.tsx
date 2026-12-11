@@ -95,7 +95,7 @@ export default function OgretmenPage() {
           </thead>
           <tbody>
             {groupData.map((g) => {
-              const done = g.session?.round >= 5
+              const done = g.session && g.session.round >= 5
               return (
                 <tr key={g.grupId} className="border-b border-border hover:bg-muted/30 transition">
                   <td className="p-3 font-semibold">{`Grup ${g.grupId}`}</td>

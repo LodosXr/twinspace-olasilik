@@ -26,8 +26,8 @@ export default function GirisPage() {
         setError(T.wrongPassword)
       }
     } else {
-      if (password === "ogretmen2026") {
-        const user = { role: "teacher", schoolId: null, grupId: null, schoolName: "Öğretmen" }
+      const user = loginTeacher(password)
+      if (user) {
         setStoredAuth(user)
         setError("")
         router.push("/dashboard/ogretmen")

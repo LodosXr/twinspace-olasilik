@@ -8,7 +8,7 @@ import { t, Lang } from "@/data/i18n"
 import { ArrowLeft } from "lucide-react"
 
 export default function SertifikaPage() {
-  const params = useParams()
+  const params = useParams<{ kod: string }>()
   const [lang, setLang] = useState<Lang>("tr")
   const T = t[lang]
 

@@ -20,7 +20,7 @@ export default function FinalPage() {
     let comp = 0
     const enriched = all.map((g) => {
       const s = getSession(g.grupId)
-      if (s?.round >= 5) comp++
+      if (s && s.round >= 5) comp++
       return { ...g, session: s }
     })
     setGroups(enriched)
@@ -75,7 +75,7 @@ export default function FinalPage() {
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
           {groups.map((g) => {
-            const done = g.session?.round >= 5
+            const done = g.session && g.session.round >= 5
             return (
               <div
                 key={g.grupId}

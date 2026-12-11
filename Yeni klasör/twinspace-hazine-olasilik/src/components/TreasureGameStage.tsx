@@ -21,10 +21,7 @@ export function TreasureGameStage({
 }: TreasureGameStageProps) {
   const T = t[lang]
   const [guess, setGuess] = useState("")
-  const [feedback, setFeedback] = { ok: false, msg: "" } as {
-    ok: boolean
-    msg: string
-  }
+  const [feedback, setFeedback] = useState({ ok: false, msg: "" })
   const [roundCleared, setRoundCleared] = useState(false)
   const [showItems, setShowItems] = useState(false)
   const [chestOpen, setChestOpen] = useState(false)
@@ -110,7 +107,11 @@ export function TreasureGameStage({
   const playTone = useCallback(
     (freq: number, dur: number, type: OscillatorType = "sine") => {
       try {
-        if (!audioCtxRef.current) audioCtxRef.current = new (window.AudioContext || window.webkitAudioContext)()
+        const AudioContextConstructor =
+          window.AudioContext ||
+          (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+        if (!AudioContextConstructor) return
+        if (!audioCtxRef.current) audioCtxRef.current = new AudioContextConstructor()
         const osc = audioCtxRef.current.createOscillator()
         const gain = audioCtxRef.current.createGain()
         osc.type = type
