@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { t, Lang } from "@/data/i18n"
-import { Download, Print } from "lucide-react"
+import { Download, Printer } from "lucide-react"
 
 interface CertificateCanvasProps {
   grupId: number
@@ -89,7 +89,7 @@ export function CertificateCanvas({ grupId, schoolName, lang }: CertificateCanva
           <Download className="w-4 h-4" /> {T.downloadCertificate}
         </button>
         <button onClick={handlePrint} className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold flex items-center gap-2 transition">
-          <Print className="w-4 h-4" /> {T.printCertificate}
+          <Printer className="w-4 h-4" /> {T.printCertificate}
         </button>
       </div>
     </div>
