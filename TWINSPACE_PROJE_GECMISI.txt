@@ -1,0 +1,175 @@
+================================================================================
+TWINSPACE OLASILIK PROJESI - TUM GECMIS VE DOSYALAR
+================================================================================
+Tarih: 11.12.2026 (Pazartesi)
+Proje: 5 Ulusal Okul - Olasilik & Kodlama (Scratch + Python)
+Platform: TwinSpace / Basit Seviye / Hazir Paket
+================================================================================
+
+1. KULLANICI ISTEKLERI VE TARTISMA GECMISI
+--------------------------------------------------------------------------------
+- Kullanici: Avrasya STEM ogretmeni / proje mimarisi
+- Hedef: 5 ulusal ortaogretim okulu arasi eTwinning TwinSpace projesi.
+- Odak alanlar: Matematik (Olasilik - Teorik ve Deneysoel) + Bilgisayari
+  Dusunme (Blok'dan Metin Programlamaya: Scratch ve Python).
+- Onemli kisitlar:
+  * Partner okullar "gerizekalı" degil ama sadece kullanmali, sifirdan kod
+    yazmami yayinlamamasi istenmiyor (her okul ayni basit isi yapmali).
+  * Kodlama seviyesi cok basit: kopla-yapistir-ve-calistir.
+  * Sonuc kaydetme ve sertifikalama (eski "Hazine Sandigi" projesindeki gibi).
+  * Her okul kendi adina ekler, sifre ister (baska okulun yerine veri
+    girilmesin).
+  * Tasarim: "Hazine Sandigi" / "secret-word-relay" tarzinda, adim adim
+    studyo yapisi, site icinde yol gosteren akis.
+- onceki plan: 4-6 hafta, 5 asama, simetrik is bolumu (her okul hem Scratch
+  hem Python yapar), CSTA/ISTE eslesmesi, rubrik, teslimatlar.
+- sonraki karar: Plan modu kaldirildi, dosyalar uretilebiliyor.
+
+--------------------------------------------------------------------------------
+2. OLUSTURULAN DOSYALAR
+--------------------------------------------------------------------------------
+2.1 Proje klasoru:
+C:\Users\avbay\OneDrive\Belgeler\Varsayilan Proje\TwinSpace_Olasilik_Proje\
+  ├─ index.html        (Tum site: HTML + CSS + JS tek dosya)
+  ├─ assets/
+  │   ├─ hesapla.py        (Ogrenciye kopla-calistir hazir Python)
+  │   ├─ scratch_rehber.md (Adim adim blok mantigi)
+  │   └─ rubrik.md         (Ogretmen icin basit onay listesi)
+  └─ TWINSPACE_PROJE_GECMISI.txt  (Bu dosya)
+
+--------------------------------------------------------------------------------
+2.2 assets/hesapla.py (Icerik)
+--------------------------------------------------------------------------------
+# =============================================================================
+# Olasilik Hesaplayici - Basit Surum
+# eTwinning TwinSpace Projesi: Kod & Olasilik
+#
+# OGRENCI TALIMATI:
+# 1. Bu kopya yi bilgisayarina kaydet (hesapla.py)
+# 2. Sadece asagidaki iki sayiyi degistir:
+#    - istenen: kac sonuc isteniyor? (ornek: zarin 6'si = 1)
+#    - toplam: toplam kac sonuc var? (ornek: zarin 6 yuzu = 6)
+# 3. Programi calistir.
+# 4. Olusan sonuc.txt dosyasini TwinSpace'e yukle.
+# =============================================================================
+
+import random
+
+# --- SUS: OGRENCI SADECE BU IKI SAYIYI DEGISTIREBILIR ---
+istenen = 1     # ornek: zar atinca 6 gelmesini istiyorsak 1 yaz
+toplam = 6      # ornek: zarin toplam yuzu 6 ise 6 yaz
+# ---------------------------------------------------------
+
+deney = 1000    # kac kez denensin (degistirme)
+teorik = (istenen / toplam) * 100
+basari = 0
+
+for i in range(deney):
+    sonuc = random.randint(1, toplam)
+    if sonuc == istenen:
+        basari = basari + 1
+
+deneysel = (basari / deney) * 100
+
+print("Teorik Olasilik: %" + str(round(teorik, 2)))
+print("Deney Sonucu: %" + str(round(deneysel, 2)))
+print("Basari Sayisi: " + str(basari) + " / " + str(deney))
+
+# Sonucu dosyaya kaydet
+with open("sonuc.txt", "w", encoding="utf-8") as dosya:
+    dosya.write("Teorik: %" + str(round(teorik, 2)) + "\n")
+    dosya.write("Deney: %" + str(round(deneysel, 2)) + "\n")
+    dosya.write("Basari: " + str(basari) + " / " + str(deney) + "\n")
+
+print("")
+print("Bitti! sonuc.txt dosyasi olustu. Bunu TwinSpace'e yukle.")
+
+--------------------------------------------------------------------------------
+2.3 assets/scratch_rehber.md (Icerik)
+--------------------------------------------------------------------------------
+# Scratch Rehberi - Cok Basit (7 Blok)
+
+Ogrenci Scratch'te sadece asagidaki sirariyi kurar. Karmazik bir sey yok.
+
+## Gerekli Degiskenler
+Olustur: istenen, toplam, teorik, deney, basari, deneysel
+
+## Blok Sirasi (Yesil Bayraga Tiklakinda)
+
+1. istenen = 1 ata
+2. toplam = 6 ata
+3. teorik = (istenen / toplam) * 100 hesapla ve ekrana yaz
+4. Sor: "Kac deney yapmak istersin?" -> cevabi "deney" degiskenine ata
+5. basari = 0 ata
+6. deney kadar tekrarla icinde:
+     - rastgele = 1 ile 6 arasinda bir sayi sec
+     - Eger rastgele = istenen ise -> basari = basari + 1
+7. deneysel = (basari / deney) * 100 hesapla
+8. Ekrana bunlari yaz:
+   - "Teorik: %XX"
+   - "Deney: %XX"
+
+## Bitis
+- Scratch projesini kaydet.
+- Proje linkini TwinSpace "Scratch Adimi" kutusuna yapistirin.
+
+Kullanilan bloklar: degisken ayarla, sor-cevapla, rastgele sec, tekrala,
+eger/sonra, ekrana yaz. Sadece bunlar.
+
+--------------------------------------------------------------------------------
+2.4 assets/rubrik.md (Icerik)
+--------------------------------------------------------------------------------
+# Basit Onay Rubriksi (Ogretmen Icin)
+
+Ogrenci projesini onaylamak icin asagidakilerin hepsi EVET olmalidir:
+
+- [ ] Scratch simulatöru calisti ve ekranda sonuc gorundu.
+- [ ] Python kodu calistirildi ve sonuc.txt dosyasi olusturuldu.
+- [ ] Sonuc dosyasi TwinSpace'e yuklendi.
+- [ ] Matematik sonucu dogru (ornek: zarin 6'si = %16.67).
+- [ ] Ogrenci kendi okul sifresiyle girdi, baska okula müdahale etmedi.
+
+Hepsi EVET ise: Sertifika verilir.
+
+--------------------------------------------------------------------------------
+2.5 index.html (Icerik - Ozellikler)
+--------------------------------------------------------------------------------
+- Tek dosya icinde HTML + CSS + JavaScript.
+- 5 okul icin ayri ayri sifreli giris (okul1..okul5). Baska okulun yerine
+  veri girilemez.
+- 4 adimli studyo (ilerleme cubugu):
+   Adim 1: Soru Bankasi (3 basit olasilik sorusu, anlik geri bildirim)
+   Adim 2: Scratch Simulatöru (7 blok, gozlemli blok mantigi, link yapistirma)
+   Adim 3: Python Hesaplayici (kopyala-calistir hazir kod, deney sonucu girisi)
+   Adim 4: Sonuc ve Sertifika (tum adimlar biterse dogrulama kodlu sertifika)
+- Her okulun verisi tarayici belleginde (localStorage) ayrı ayrı saklanir.
+- Sertifika modali: yazdirilabilir (PDF), dogrulama kodu, okul adi, tarih.
+- Butonlar: Yesil (onay/ilerleme), gri (ikincil), kenarlikli (cikis/yazdir).
+- Tasarim: Temiz, beyaz kartlar, kenarli butonlar, mobil duyarlı.
+
+--------------------------------------------------------------------------------
+3. KULLANIM TALIMATI (OGRENCI VE OGRETMEN)
+--------------------------------------------------------------------------------
+1. index.html dosyasini herhangi bir web tarayicida acin (Chrome, Edge, Firefox).
+2. "Okul Secin ve Giris Yapin" ekraninda bir okul secin ve sifresini girin
+   (Okul 1 = okul1, Okul 2 = okul2, ... Okul 5 = okul5).
+3. Adim 1: Sorulari okuyun, cevaplayin, kaydedin.
+4. Adim 2: Scratch'te verilen 7 bloğu sırayla kurun, proje linkini yapistirin.
+5. Adim 3: assets/hesapla.py dosyasini bilgisayariniza kopyalayin, Python ile
+   calistirin, sonuc.txt dosyasini olusturun, icindeki "Deney" degerini siteye
+   girin ve kaydedin.
+6. Adim 4: Tum adimlar biterse sertifika butonu aktif olur. Yazdirip PDF olarak
+   kaydedebilirsiniz.
+7. Ogretmen: assets/rubrik.md listesiyle ogrenciyi onaylayin.
+
+--------------------------------------------------------------------------------
+4. NOTLAR
+--------------------------------------------------------------------------------
+- Bu dosya sadece sohbet gecmisini ve olusturulan kod dosyalarinin icerigini
+  ozetlemektedir. Gercek calistirabilir dosyalar yukarida listedigi klasorde
+  mevcuttur.
+- "Indirilenler" klasorune kopyalamak icin: bu txt dosyasini sag tiklayip
+  "Kopyala"yin, sonra C:\Users\avbay\Downloads klasorune "Yapistirin".
+================================================================================
+SON
+================================================================================

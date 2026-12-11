@@ -1,0 +1,30 @@
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE dosyaları
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Geçici dosyalar
+*.tmp
+*.temp
+*.log
+
+# Zip dosyaları
+*.zip
+
+# Node modules (eğer ileride eklenirse)
+node_modules/
+
+# Environment dosyaları
+.env
+.env.local
+
+# Build çıktıları
+dist/
+build/

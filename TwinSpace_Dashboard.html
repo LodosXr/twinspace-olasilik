@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinSpace — Olasılık Laboratuvarı | 5 Okul · 14 Grup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020;
+  --bg-grad:radial-gradient(1200px 520px at 15% -10%,rgba(79,112,255,.22),transparent 60%),radial-gradient(900px 480px at 90% 0%,rgba(16,185,129,.14),transparent 55%);
+  --surface:#131b2e;
+  --surface-2:#1a243d;
+  --surface-3:#222f4f;
+  --sidebar:#0d1526;
+  --ink:#f1f5f9;
+  --mute:#94a3b8;
+  --line:rgba(148,163,184,.18);
+  --accent:#5b7cfa;
+  --accent-2:#38bdf8;
+  --accent-soft:rgba(91,124,250,.16);
+  --ok:#10b981;
+  --ok-soft:rgba(16,185,129,.16);
+  --bad:#ef4444;
+  --bad-soft:rgba(239,68,68,.15);
+  --gold:#f59e0b;
+  --gold-soft:rgba(245,158,11,.16);
+  --onacc:#ffffff;
+  --shadow:0 14px 38px rgba(2,6,23,.45);
+  --radius:20px;
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#eef2f9;
+  --bg-grad:radial-gradient(1100px 460px at 10% -10%,rgba(59,91,219,.13),transparent 60%),radial-gradient(900px 420px at 95% 0%,rgba(16,185,129,.10),transparent 55%);
+  --surface:#ffffff;
+  --surface-2:#f5f7fc;
+  --surface-3:#e8eef8;
+  --sidebar:#ffffff;
+  --ink:#0f172a;
+  --mute:#64748b;
+  --line:rgba(15,23,42,.10);
+  --accent:#3b5bdb;
+  --accent-2:#0284c7;
+  --accent-soft:rgba(59,91,219,.10);
+  --ok:#059669;
+  --ok-soft:rgba(5,150,105,.11);
+  --bad:#dc2626;
+  --bad-soft:rgba(220,38,38,.10);
+  --gold:#d97706;
+  --gold-soft:rgba(217,119,6,.12);
+  --shadow:0 12px 32px rgba(15,23,42,.07);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  background-image:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  line-height:1.55;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+a{color:var(--accent-2)}
+::selection{background:var(--accent-soft)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- LOGIN ---------- */
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:34px 16px}
+.login-card{
+  width:min(560px,100%);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:28px 30px;
+  box-shadow:var(--shadow);
+  animation:fadeUp .4s cubic-bezier(.22,1,.36,1) both;
+}
+.login-brand{display:flex;align-items:center;gap:11px;margin-bottom:24px}
+.login-brand small{display:block;color:var(--mute);font-size:.76rem;font-weight:700}
+.login-brand .lang-seg{margin-left:auto}
+.logo-badge{
+  width:44px;height:44px;border-radius:14px;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:.82rem;
+  letter-spacing:.02em;box-shadow:0 6px 18px rgba(59,91,219,.35);
+}
+.kicker{
+  font:700 .7rem "JetBrains Mono",monospace;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--accent-2);margin-bottom:8px;
+}
+.login-card h1{
+  font-size:clamp(1.65rem,4vw,2.1rem);font-weight:800;letter-spacing:-.03em;
+  margin:0 0 8px;line-height:1.15;
+  background:linear-gradient(120deg,var(--ink) 35%,var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--mute);font-size:.94rem;margin:0 0 20px;line-height:1.55}
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px;
+}
+.tabs button{border:0;background:transparent;color:var(--mute);font-weight:700;font-size:.86rem;padding:9px;border-radius:9px;transition:.18s}
+.tabs button.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 4px 12px rgba(59,91,219,.3)}
+.field-label{display:block;font-size:.78rem;font-weight:800;color:var(--mute);margin:0 0 6px;letter-spacing:.02em}
+.school-pick{display:grid;gap:8px;margin-bottom:12px}
+.school-btn{
+  display:flex;align-items:center;gap:11px;text-align:left;width:100%;
+  background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;
+  padding:11px 14px;color:var(--ink);transition:transform .14s,border-color .18s,background-color .18s;
+}
+.school-btn:hover{border-color:var(--accent);background:var(--surface-3);transform:translateY(-1px)}
+.school-btn.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}
+.school-btn .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));flex:none}
+.school-btn .sb-text{flex:1;min-width:0}
+.school-btn .sb-text b{display:block;font-size:.9rem;font-weight:800}
+.school-btn .sb-text small{display:block;color:var(--mute);font-size:.72rem;font-weight:600;margin-top:1px}
+.school-btn .chev{color:var(--mute);font-size:1.25rem;line-height:1}
+.inp{
+  width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;
+  background:var(--surface-2);color:var(--ink);font-size:.95rem;transition:border-color .18s,box-shadow .18s;
+}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.msgs{min-height:1.2em;margin:10px 0 0;font-size:.84rem;font-weight:700;color:var(--bad)}
+.hint{color:var(--mute);font-size:.75rem;font-weight:600;margin:8px 0 0}
+.btn{
+  font-weight:800;font-size:.88rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--onacc);border:0;border-radius:11px;padding:10px 18px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  white-space:nowrap;box-shadow:0 4px 14px rgba(59,91,219,.24);
+  transition:transform .14s,box-shadow .18s,opacity .18s;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(59,91,219,.36)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.g{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.g:hover:not(:disabled){border-color:var(--accent);background:var(--surface-3);box-shadow:none}
+.btn.full{width:100%;margin-top:10px}
+.btn.sm{padding:6px 10px;font-size:.72rem;border-radius:8px}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+
+/* ---------- SHELL ---------- */
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:12px;
+  padding:18px 14px;background:var(--sidebar);border-right:1px solid var(--line);z-index:40;
+}
+.side-brand{display:flex;align-items:center;gap:10px;padding:2px 6px 12px;border-bottom:1px solid var(--line)}
+.side-brand b{display:block;font-size:.95rem;font-weight:800;line-height:1.2}
+.side-brand small{display:block;color:var(--mute);font-size:.7rem;font-weight:700}
+.side-nav{display:flex;flex-direction:column;gap:4px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;border:0;border-radius:11px;
+  background:transparent;color:var(--mute);font-weight:700;font-size:.88rem;text-align:left;transition:.16s;
+}
+.nav-item svg{width:18px;height:18px;flex:none}
+.nav-item:hover{background:var(--surface-2);color:var(--ink)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent-2)}
+.side-section{display:flex;flex-direction:column;min-height:0;margin-top:4px}
+.side-section h4{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:6px 10px 4px}
+.side-groups{display:flex;flex-direction:column;gap:2px;overflow:auto;padding-right:2px}
+.group-link{
+  display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;border:0;
+  background:transparent;color:var(--mute);font-size:.78rem;font-weight:700;text-align:left;transition:.15s;
+}
+.group-link:hover{background:var(--surface-2);color:var(--ink)}
+.group-link.active{background:var(--surface-3);color:var(--ink)}
+.group-link .mini-dots{display:flex;gap:2px;margin-left:auto}
+.mini-dot{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.mini-dot.on{background:var(--ok)}
+.side-user{margin-top:auto;padding:10px 6px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:9px}
+.avatar{
+  width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:800;font-size:.8rem;
+}
+.su-text{flex:1;min-width:0}
+.su-text b{display:block;font-size:.8rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.su-text small{display:block;font-size:.64rem;color:var(--mute);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  padding:12px 26px;background:rgba(11,16,32,.84);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+html[data-theme="light"] .topbar{background:rgba(255,255,255,.86)}
+.top-title{min-width:0}
+.top-title b{display:block;font-size:.98rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-title small{display:block;color:var(--mute);font-size:.72rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:7px}
+.badge{
+  font:800 .68rem "JetBrains Mono",monospace;padding:5px 10px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-2);white-space:nowrap;
+}
+.lang-seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.lang-seg button{border:0;background:transparent;color:var(--mute);font-weight:800;font-size:.7rem;padding:5px 9px;border-radius:7px;transition:.15s}
+.lang-seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+.icon-btn{
+  width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);
+  background:var(--surface);border-radius:10px;color:var(--mute);font-size:.92rem;flex:none;transition:.15s;
+}
+.icon-btn:hover{color:var(--ink);border-color:var(--accent)}
+.icon-btn svg{width:17px;height:17px}
+.menu-btn{display:none}
+.side-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:35;border:0}
+.content{padding:26px;max-width:1320px;width:100%;margin:0 auto}
+
+/* ---------- COMMON ---------- */
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.page-head h1{
+  font-size:clamp(1.35rem,2.6vw,1.85rem);font-weight:800;letter-spacing:-.03em;margin:0 0 4px;line-height:1.2;
+  background:linear-gradient(120deg,var(--ink) 40%,var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.page-head p{margin:0;color:var(--mute);font-size:.86rem;max-width:70ch}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;box-shadow:var(--shadow);animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both;
+}
+.card h3{margin:0 0 6px;font-size:1rem;font-weight:800;letter-spacing:-.01em}
+.card p.muted,.muted{color:var(--mute);font-size:.84rem;margin:0 0 8px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cols-2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.95fr);gap:16px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat small{display:block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:800;margin-bottom:3px}
+.stat b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.stat b.ok{color:var(--ok)}
+.stat b.acc{color:var(--accent-2)}
+.puzzle-strip{
+  display:flex;flex-wrap:wrap;gap:6px;padding:13px 15px;background:var(--surface);
+  border:1px solid var(--line);border-radius:16px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.puzzle-strip span{
+  font:700 .7rem "JetBrains Mono",monospace;padding:4px 9px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--mute);
+}
+.puzzle-strip span.f{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.puzzle-strip span.cur{color:var(--accent-2);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;margin-top:12px}
+.how-step{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:12px 13px;font-size:.8rem;color:var(--mute)}
+.how-step b{display:block;color:var(--ink);font-size:.85rem;margin-bottom:2px}
+.how-step .n{
+  display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;
+  background:var(--accent-soft);color:var(--accent-2);font:800 .68rem "JetBrains Mono",monospace;margin-bottom:6px;
+}
+.schools{display:grid;gap:13px}
+.school-block{
+  position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);
+}
+.school-block::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
+.school-block.locked{opacity:.72}
+.school-block.locked::before{background:var(--mute)}
+.school-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:11px;flex-wrap:wrap}
+.school-head b{font-size:.98rem;font-weight:800}
+.tag{font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2)}
+.school-block.locked .tag{background:var(--surface-3);color:var(--mute)}
+.group-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.group-chip{
+  text-align:left;background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;
+  padding:9px 11px;color:var(--ink);display:flex;flex-direction:column;gap:5px;
+  transition:transform .14s,border-color .18s,background-color .18s;
+}
+.group-chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+.group-chip.active{border-color:var(--accent);background:var(--accent-soft)}
+.group-chip.locked{opacity:.55}
+.group-chip.locked:hover{transform:none;border-color:var(--line)}
+.gc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.8rem;font-weight:800}
+.dots{display:flex;gap:3px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ok)}
+.gc-meta{font-size:.64rem;color:var(--mute);font-weight:700}
+
+/* ---------- STUDIO ---------- */
+.round-track{display:flex;gap:6px;align-items:stretch;margin-bottom:16px;flex-wrap:wrap}
+.rt{
+  flex:1;min-width:66px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:7px 6px;border-radius:11px;background:var(--surface);border:1px solid var(--line);
+}
+.rt span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font:800 .74rem "JetBrains Mono",monospace;color:var(--mute)}
+.rt small{font-size:.58rem;color:var(--mute);font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.rt.done span{background:var(--ok);border-color:var(--ok);color:#fff}
+.rt.cur{border-color:var(--accent)}
+.rt.cur span{background:var(--accent);border-color:var(--accent);color:#fff}
+.round-badge{
+  display:inline-flex;align-items:center;gap:6px;font:800 .66rem "JetBrains Mono",monospace;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);
+  background:var(--accent-soft);padding:4px 10px;border-radius:999px;margin-bottom:9px;
+}
+.game-type{font-size:1.18rem;font-weight:800;margin:0 0 2px;letter-spacing:-.01em}
+.q{font-size:1.04rem;font-weight:700;line-height:1.5;margin:14px 0 4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:12px}
+.opt{
+  display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1.5px solid var(--line);
+  border-radius:13px;padding:11px 13px;color:var(--ink);font-weight:800;font-size:1rem;transition:.15s;
+}
+.opt b{
+  width:28px;height:28px;border-radius:8px;background:var(--surface);border:1px solid var(--line);
+  display:grid;place-items:center;font:800 .72rem "JetBrains Mono",monospace;color:var(--accent-2);flex:none;
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--surface-3);transform:translateY(-2px)}
+.opt:disabled{cursor:not-allowed;opacity:.62}
+.opt.good{border-color:var(--ok);background:var(--ok-soft);opacity:1}
+.opt.good b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft);opacity:.85}
+.opt.bad b{background:var(--bad);border-color:var(--bad);color:#fff}
+.msg{min-height:1.3em;margin-top:11px;font-size:.84rem;color:var(--mute);font-weight:700}
+.msg.ok{color:var(--ok)}
+.msg.bad{color:var(--bad)}
+.tokens{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 3px;padding:13px;background:var(--surface-2);border:1px dashed var(--line);border-radius:13px;min-height:58px;align-items:center}
+.token-dot{width:17px;height:17px;border-radius:50%;box-shadow:inset 0 -2px 4px rgba(0,0,0,.28)}
+.token-dot.red{background:#ef4444}
+.token-dot.blue{background:#3b82f6}
+.token-emoji{font-size:19px;line-height:1}
+.token-emoji.silver{filter:grayscale(1);opacity:.5}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.7rem;color:var(--mute);font-weight:700}
+.legend b{color:var(--ink)}
+.num-cards{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 3px;padding:13px;background:var(--surface-2);border:1px dashed var(--line);border-radius:13px}
+.num-card{width:32px;height:40px;border-radius:7px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font:800 .8rem "JetBrains Mono",monospace;color:var(--mute)}
+.num-card.hit{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.scratch-builder{display:flex;flex-direction:column;gap:6px;margin:11px 0;padding:11px;background:rgba(0,0,0,.14);border-radius:11px;min-height:56px}
+html[data-theme="light"] .scratch-builder{background:var(--surface-2)}
+.sblock{border-radius:8px;padding:6px 10px;font-size:.68rem;font-weight:700;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2);line-height:1.35;display:flex;align-items:center;gap:7px;cursor:grab;user-select:none;transition:transform .12s,box-shadow .12s,opacity .12s}
+.sblock:hover{transform:translateY(-1px)}
+.sblock:active{cursor:grabbing}
+.sblock.dragging{opacity:.35}
+.sblock.selected{outline:2px solid var(--accent-2);outline-offset:2px}
+.sblock .grip{opacity:.55;font-size:.9rem;line-height:1}
+.sblock .sbn{font:700 .62rem "JetBrains Mono",monospace;opacity:.72;min-width:16px}
+.sblock .sbt{flex:1;min-width:0}
+.sblock.ev{background:#f0a71b;color:#3b2800}
+.sblock.var{background:#ff8c1a}
+.sblock.op{background:#4ca64c}
+.sblock.sen{background:#4b9fd5;color:#0d2c3f}
+.sblock.ctl{background:#e6a11a;color:#3b2200}
+.sblock.look{background:#8b6bea}
+.sblock.lvl1{margin-left:20px}
+.sblock.lvl2{margin-left:40px}
+.scratch-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:2px}
+.py-code{white-space:pre-wrap;word-break:break-word}
+.py-gap{width:76px;background:#22304f;border:1px solid #6b8cff;border-radius:5px;color:#f8fafc;caret-color:#fff;font:700 .72rem "JetBrains Mono",monospace;padding:1px 5px;text-align:center;outline:none}
+.py-gap::placeholder{color:#94a3b8}
+.py-gap:focus{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.25)}
+.py-gap.bad{border-color:#ef4444;background:#3b1f2b;color:#fecaca}
+.py-task{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:8px;padding:8px 10px;font-size:.76rem;line-height:1.5;color:var(--ink);margin:9px 0 0}
+.py-task b{color:var(--accent-2)}
+.py-output{background:var(--surface-2);border:1px solid var(--ok);border-radius:9px;padding:9px 11px;font:.72rem/1.6 "JetBrains Mono",monospace;color:var(--ink);white-space:pre-wrap;margin:6px 0 8px}
+.py-out b{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-top:8px}
+pre.code{
+  background:#0a1122;border:1px solid var(--line);border-radius:12px;padding:13px 15px;
+  font:500 .72rem/1.6 "JetBrains Mono",monospace;color:#cbd5e1;overflow:auto;max-height:330px;margin:11px 0;
+}
+pre.code .cm{color:#6a9955}
+pre.code .kw{color:#7aa2f7}
+pre.code .st{color:#ce9178}
+pre.code .nm{color:#b5cea8}
+.req-list{list-style:none;padding:0;margin:10px 0 4px;display:flex;flex-direction:column;gap:6px;font-size:.78rem;color:var(--mute);font-weight:700}
+.req-list li{display:flex;gap:7px;align-items:center}
+.req-list li.ok{color:var(--ok)}
+.finish{text-align:center}
+.finish .big{font-size:36px;line-height:1.1;margin-bottom:4px}
+.table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+.table th{text-align:left;color:var(--mute);font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;padding:7px 8px;border-bottom:1px solid var(--line);font-weight:800}
+.table td{padding:8px;border-bottom:1px solid var(--line);font-weight:600}
+.table tr:last-child td{border-bottom:0}
+.finish-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.finish-stats div{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:9px}
+.finish-stats b{display:block;font-size:1.15rem;font-weight:800;color:var(--accent-2)}
+.finish-stats small{font-size:.62rem;color:var(--mute);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.chart-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sel{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:7px 10px;font-size:.8rem;font-weight:700}
+#chartCanvas{width:100%;height:300px;display:block}
+.legend-chart{display:flex;gap:16px;font-size:.7rem;color:var(--mute);font-weight:700;margin-top:8px;flex-wrap:wrap}
+.legend-chart i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px}
+.g-card{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;text-align:left;color:var(--ink);transition:.15s}
+.g-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.g-card.done{border-color:var(--ok);background:var(--ok-soft)}
+.g-card .gtop{display:flex;justify-content:space-between;gap:6px;font-size:.76rem;font-weight:800}
+.g-card small{font-size:.64rem;color:var(--mute);font-weight:700}
+.table-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.8rem;min-width:720px}
+.tbl th{text-align:left;color:var(--mute);font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;padding:8px;border-bottom:1px solid var(--line);font-weight:800;white-space:nowrap}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);font-weight:600;vertical-align:middle}
+.tbl tr:hover td{background:var(--surface-2)}
+.pill{display:inline-flex;align-items:center;font-size:.64rem;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--gold-soft);color:var(--gold)}
+.pill.mut{background:var(--surface-3);color:var(--mute)}
+.verify-row{display:flex;gap:8px;flex-wrap:wrap}
+.verify-row .inp{flex:1;min-width:180px}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.cert-tile{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:13px 15px;display:flex;flex-direction:column;gap:7px}
+.cert-tile b{font-size:.86rem;font-weight:800}
+.cert-tile code{font:700 .68rem "JetBrains Mono",monospace;color:var(--accent-2);background:var(--accent-soft);padding:3px 7px;border-radius:6px;width:fit-content}
+
+/* ---------- MODAL / TOAST ---------- */
+.modal{
+  position:fixed;inset:0;background:rgba(4,8,18,.74);backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:18px;z-index:100;
+}
+.modal-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:15px;
+  width:min(980px,100%);max-height:94vh;overflow:auto;box-shadow:var(--shadow);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:.95rem;padding:0 3px}
+.cert-stage{background:#fff;border-radius:11px;overflow:hidden;display:grid;place-items:center}
+#certCanvas{width:100%;height:auto;display:block}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:11px;flex-wrap:wrap}
+.toast-wrap{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:200}
+.toast{
+  background:var(--surface-3);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:11px;padding:10px 14px;font-size:.8rem;font-weight:700;
+  box-shadow:var(--shadow);animation:toastIn .25s both;max-width:330px;
+}
+.toast.ok{border-left-color:var(--ok)}
+.toast.bad{border-left-color:var(--bad)}
+.toast.gold{border-left-color:var(--gold)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.8);opacity:.4}65%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(540deg);opacity:0}}
+.shake{animation:shake .36s ease}
+.pop{animation:popIn .35s cubic-bezier(.34,1.56,.64,1)}
+.confetti{position:fixed;top:-12px;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:999;animation:confettiFall var(--dur,2.3s) cubic-bezier(.25,.46,.45,.94) forwards}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1050px){
+  .cols-2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;width:276px;transform:translateX(-102%);transition:transform .24s ease}
+  .sidebar.open{transform:none}
+  .menu-btn{display:grid}
+  .content{padding:18px 14px 40px}
+  .topbar{padding:10px 14px}
+  .top-title small{display:none}
+  .top-actions .badge{display:none}
+}
+@media(max-width:560px){
+  .stats{grid-template-columns:1fr 1fr}
+  .group-grid{grid-template-columns:1fr 1fr}
+  .login-card{padding:22px 20px}
+  .page-head h1{font-size:1.3rem}
+  .finish-stats{grid-template-columns:1fr 1fr}
+  .card{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="logo-badge">TS</div>
+      <div><b>TwinSpace</b><small data-i="appSub"></small></div>
+      <div class="lang-seg" id="loginLang"></div>
+    </div>
+    <div class="kicker" data-i="loginKicker"></div>
+    <h1 data-i="loginTitle"></h1>
+    <p class="sub" data-i="loginSub"></p>
+    <div id="schoolMode">
+      <label class="field-label" data-i="chooseSchool"></label>
+      <div id="schoolPick" class="school-pick"></div>
+      <div id="pwdBox" class="hidden">
+        <label class="field-label" data-i="password"></label>
+        <input id="pwdInput" class="inp" type="password" autocomplete="off">
+        <button id="loginBtn" class="btn full" data-action="login" data-i="login"></button>
+        <p class="hint" id="schoolHint"></p>
+      </div>
+    </div>
+    <p class="msgs" id="loginErr"></p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="appView" class="shell hidden">
+  <div id="sideBackdrop" class="side-backdrop hidden"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="logo-badge">TS</div>
+      <div><b>TwinSpace</b><small data-i="appSub"></small></div>
+    </div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-section">
+      <h4 data-i="navGroups"></h4>
+      <div class="side-groups" id="sideGroups"></div>
+    </div>
+    <div class="side-user" id="sideUser"></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" data-action="open-side">☰</button>
+      <div class="top-title">
+        <b id="topTitle"></b>
+        <small id="topSub"></small>
+      </div>
+      <div class="top-actions">
+        <span class="badge" id="topBadge"></span>
+        <div class="lang-seg" id="appLang"></div>
+        <button class="icon-btn" id="themeBtn" data-action="toggle-theme" title="Theme">☀️</button>
+      </div>
+    </header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<!-- ============ CERT MODAL ============ -->
+<div id="certModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <b data-i="certTitle"></b>
+      <button class="icon-btn" data-action="close-cert" aria-label="Close">✕</button>
+    </div>
+    <div class="cert-stage"><canvas id="certCanvas" width="1200" height="850"></canvas></div>
+    <div class="modal-actions">
+      <button class="btn" data-action="download-cert" data-i="certDownload"></button>
+      <button class="btn g" data-action="print-cert" data-i="certPrint"></button>
+      <button class="btn g" data-action="close-cert" data-i="close"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   TwinSpace · Olasılık Laboratuvarı — tek dosya, kurulum gerektirmez
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ---------------- TRANSLATIONS ---------------- */
+const I18N = {
+tr: {
+  appSub: "Olasılık Laboratuvarı",
+  loginKicker: "5 OKUL · 14 GRUP · 5 TUR",
+  loginTitle: "Olasılık Laboratuvarı",
+  loginSub: "Okulunu seç, şifrenle gir ve kendi grubunun olasılık görevlerini tamamla. Her okul yalnızca kendi gruplarının verisini girebilir.",
+  tabSchool: "Okul Girişi",
+  chooseSchool: "Okulunu seç", password: "Şifre", login: "Giriş Yap",
+  demoPass: "Demo şifresi",
+  wrongPass: "Hatalı şifre. Tekrar deneyin.", noSchool: "Önce bir okul seçin.",
+  navHub: "Panel", navGroups: "Gruplar", navStudio: "Stüdyo", navFinal: "Final Sergisi",
+  navCerts: "Sertifikalar", logout: "Çıkış",
+  yourSchool: "Senin okulun", groupWord: "Grup", roundWord: "Tur",
+  welcome: "Hoş geldin", hubSub: "5 okulun 14 grubu aynı olasılık laboratuvarında. Kendi grubunu aç, 5 turu tamamla ve sertifikanı al.",
+  statSchools: "Okul", statGroups: "Grup", statDone: "Tamamlayan", statCerts: "Sertifika",
+  howTitle: "Nasıl çalışır?", how1t: "Turu çöz", how1d: "Olasılık sorusunu oku ve doğru yüzdeyi seç.",
+  how2t: "Scratch ile dene", how2d: "Karışık blokları sürükle, doğru sıraya diz ve doğrula.", how3t: "Python ile dene", how3d: "Kodu çalıştır, sonuc.txt çıktısını kopyala.",
+  how4t: "Sertifikanı al", how4d: "Doğrulama kodlu mini sertifikanı indir.", schoolsTitle: "Okullar ve gruplar",
+  locked: "Kilitli", open: "Aç",
+  studioTitle: "Olasılık Stüdyosu", studioSub: "5 turu tamamla, Scratch algoritmasını doğrula ve Python çıktısını al.",
+  pickAnswer: "Doğru seçeneği işaretle.", mistakes: "Hata", correct: "Doğru! Sonraki tura geçiliyor…",
+  wrong: "Yanlış. Tekrar dene.", nextRound: "Sonraki tur", seeResult: "Sonucu gör",
+  finishTitle: "Tebrikler, 5 tur tamamlandı!", finishSub: "Şimdi Scratch bloklarını doğru sıraya diz, Python çıktısını oluştur ve sertifikanı al.",
+  summary: "Tur özeti", theory: "Teorik", yourAnswer: "Cevap",
+  scratchTitle: "Scratch Algoritması", scratchSub: "Karışık blokları sürükleyip doğru sıraya diz. Hazır olunca Doğrula’ya bas.",
+  scratchVerify: "Doğrula", scratchOk: "Tebrikler! Algoritma doğru.", scratchNo: "Sıralama yanlış. Blokları kaydırıp tekrar dene.",
+  scratchDone: "Algoritma doğrulandı.", scratchHint: "Sürükle-bırak yap; dokunmatikte bir bloğa dokun, sonra yerine dokun.",
+  scratchShuffle: "Karıştır", scratchReset: "Baştan diz",
+  unlockAfter: "5 turu tamamlayınca Scratch ve Python görevleri açılır.", taskLabel: "Görev",
+  pythonTitle: "Python Çıktısı", pythonSub: "Kodda boşlukları doldur, Çalıştır’a bas ve sonuc.txt çıktısını al. Dosya yüklemene gerek yok.",
+  pyGaps: "İpucu: istenen = kazandıran durum sayısı, toplam = toplam durum sayısı, deney = simülasyon tekrarı (en az 100), başarı = 0.",
+  pyCheck: "Boşlukları kontrol et.",
+  runPy: "Çalıştır", runAgain: "Tekrar çalıştır", pyRunning: "Çalışıyor…",
+  pyOutput: "sonuc.txt çıktısı", copyOutput: "Çıktıyı kopyala",
+  pyCongrats: "Tebrikler! sonuc.txt hazır. Çıktıyı kopyalayıp TwinSpace’e ekleyebilirsin.",
+  copy: "Kopyala", copied: "Kopyalandı.", copyCode: "Kodu kopyala", downloadPy: "hesapla.py indir",
+  certTitle: "Sertifika", certSub: "Mini başarı sertifikanı indir veya yazdır.",
+  certBtn: "Sertifikamı al", certLocked: "Sertifika için 5 tur, doğrulanmış Scratch algoritması ve Python çıktısı gerekli.",
+  reqGame: "5 tur tamamlandı", reqScratch: "Scratch algoritması doğrulandı", reqPython: "Python çıktısı oluşturuldu",
+  pending: "Bekliyor",
+  reset: "Grubu sıfırla", resetConfirm: "Bu grubun tüm verileri silinsin mi?", resetToast: "Grup sıfırlandı.",
+  finalTitle: "Final Sergisi", finalSub: "14 grubun ilerlemesi ve büyük sayılar yasası simülasyonu.",
+  convergence: "Büyük Sayılar Yasası", convergenceSub: "Deneme sayısı arttıkça deneysel olasılık teorik değere yaklaşır.",
+  theoretical: "Teorik", experimental: "Deneysel", trials: "deneme", pickGroup: "Grup seç", pickRound: "Tur seç",
+  allGroups: "Tüm gruplar", groupStatus: "Grup durumu",
+  certsTitle: "Sertifikalar", certsSub: "Tamamlanan grupların sertifikaları.", noCerts: "Henüz sertifika alan grup yok.",
+  openCert: "Sertifikayı aç", certificateOf: "Başarı Sertifikası",
+  certProject: "TWINSPACE · OLASILIK & KODLAMA PROJESİ",
+  certBody: "Bu belge, aşağıda bilgileri yazan grubun 5 turluk olasılık görevlerini tamamlayarak Scratch ve Python ile doğruladığını gösterir.",
+  certRoundsLabel: "Tamamlanan tur", certAvg: "Teorik ortalama", certFile: "Sonuç dosyası",
+  certCodeLabel: "Doğrulama kodu", certDate: "Tarih", certSign: "Proje Öğretmeni", certCoord: "TwinSpace Koordinatörü",
+  certDownload: "PNG indir", certPrint: "Yazdır", close: "Kapat",
+  groupLocked: "Bu okulun verisine erişemezsin.",
+  selectGroup: "Önce bir grup seç.", storageFull: "Depolama alanı doldu.",
+  completed: "Tamamlandı", inProgress: "Devam ediyor", notStarted: "Başlamadı", doneToast: "Harika! 5 tur bitti.",
+  needSteps: "Eksik adımlar var."
+},
+en: {
+  appSub: "Probability Lab",
+  loginKicker: "5 SCHOOLS · 14 GROUPS · 5 ROUNDS",
+  loginTitle: "Probability Lab",
+  loginSub: "Pick your school, enter your password and complete your group's probability missions. Each school can only enter its own groups' data.",
+  tabSchool: "School Login",
+  chooseSchool: "Choose your school", password: "Password", login: "Sign In",
+  demoPass: "Demo password",
+  wrongPass: "Wrong password. Try again.", noSchool: "Choose a school first.",
+  navHub: "Dashboard", navGroups: "Groups", navStudio: "Studio", navFinal: "Final Gallery",
+  navCerts: "Certificates", logout: "Sign out",
+  yourSchool: "Your school", groupWord: "Group", roundWord: "Round",
+  welcome: "Welcome", hubSub: "14 groups from 5 schools share one probability lab. Open your group, finish 5 rounds and get your certificate.",
+  statSchools: "Schools", statGroups: "Groups", statDone: "Completed", statCerts: "Certificates",
+  howTitle: "How it works?", how1t: "Solve the round", how1d: "Read the probability question and pick the right percentage.",
+  how2t: "Try it in Scratch", how2d: "Drag the mixed blocks into the right order and verify.", how3t: "Try it in Python", how3d: "Run the code and copy the sonuc.txt output.",
+  how4t: "Get your certificate", how4d: "Download your mini certificate with a verification code.", schoolsTitle: "Schools and groups",
+  locked: "Locked", open: "Open",
+  studioTitle: "Probability Studio", studioSub: "Finish 5 rounds, verify the Scratch algorithm and get the Python output.",
+  pickAnswer: "Mark the correct option.", mistakes: "Mistakes", correct: "Correct! Moving to the next round…",
+  wrong: "Wrong. Try again.", nextRound: "Next round", seeResult: "See result",
+  finishTitle: "Well done, 5 rounds completed!", finishSub: "Now put the Scratch blocks in order, create the Python output and get your certificate.",
+  summary: "Round summary", theory: "Theoretical", yourAnswer: "Answer",
+  scratchTitle: "Scratch Algorithm", scratchSub: "Drag the mixed blocks into the correct order. Press Verify when ready.",
+  scratchVerify: "Verify", scratchOk: "Well done! The algorithm is correct.", scratchNo: "Wrong order. Move the blocks and try again.",
+  scratchDone: "Algorithm verified.", scratchHint: "Drag and drop; on touch, tap one block then tap its new place.",
+  scratchShuffle: "Shuffle", scratchReset: "Reset order",
+  unlockAfter: "Finish all 5 rounds to unlock the Scratch and Python tasks.", taskLabel: "Task",
+  pythonTitle: "Python Output", pythonSub: "Fill in the blanks, press Run and get the sonuc.txt output. No file upload needed.",
+  pyGaps: "Hint: istenen = wanted outcomes, toplam = total outcomes, deney = simulation trials (min 100), basari = 0.",
+  pyCheck: "Check the blanks.",
+  runPy: "Run", runAgain: "Run again", pyRunning: "Running…",
+  pyOutput: "sonuc.txt output", copyOutput: "Copy output",
+  pyCongrats: "Well done! sonuc.txt is ready. Copy the output and add it to TwinSpace.",
+  copy: "Copy", copied: "Copied.", copyCode: "Copy code", downloadPy: "Download hesapla.py",
+  certTitle: "Certificate", certSub: "Download or print your mini achievement certificate.",
+  certBtn: "Get my certificate", certLocked: "5 rounds, a verified Scratch algorithm and the Python output are required.",
+  reqGame: "5 rounds completed", reqScratch: "Scratch algorithm verified", reqPython: "Python output created",
+  pending: "Pending",
+  reset: "Reset group", resetConfirm: "Delete all data for this group?", resetToast: "Group reset.",
+  finalTitle: "Final Gallery", finalSub: "Progress of 14 groups and a law of large numbers simulation.",
+  convergence: "Law of Large Numbers", convergenceSub: "As the number of trials grows, the experimental probability approaches the theoretical value.",
+  theoretical: "Theoretical", experimental: "Experimental", trials: "trials", pickGroup: "Pick group", pickRound: "Pick round",
+  allGroups: "All groups", groupStatus: "Group status",
+  certsTitle: "Certificates", certsSub: "Certificates of completed groups.", noCerts: "No group has received a certificate yet.",
+  openCert: "Open certificate", certificateOf: "Certificate of Achievement",
+  certProject: "TWINSPACE · PROBABILITY & CODING PROJECT",
+  certBody: "This document certifies that the group listed below completed the 5 rounds of probability missions and verified the result with Scratch and Python.",
+  certRoundsLabel: "Rounds completed", certAvg: "Theoretical average", certFile: "Result file",
+  certCodeLabel: "Verification code", certDate: "Date", certSign: "Project Teacher", certCoord: "TwinSpace Coordinator",
+  certDownload: "Download PNG", certPrint: "Print", close: "Close",
+  groupLocked: "You cannot access this school's data.",
+  selectGroup: "Choose a group first.", storageFull: "Storage is full.",
+  completed: "Completed", inProgress: "In progress", notStarted: "Not started", doneToast: "Great! All 5 rounds done.",
+  needSteps: "Some steps are missing."
+}
+};
+
+/* ---------------- CONSTANTS & STATE ---------------- */
+const SCHOOLS = [
+  { id: 1, password: "okul1", groups: [1, 2, 3] },
+  { id: 2, password: "okul2", groups: [4, 5] },
+  { id: 3, password: "okul3", groups: [6, 7, 8, 9] },
+  { id: 4, password: "okul4", groups: [10] },
+  { id: 5, password: "okul5", groups: [11, 12, 13, 14] }
+];
+const GROUPS = [];
+SCHOOLS.forEach(s => s.groups.forEach(gid => GROUPS.push({ id: gid, schoolId: s.id })));
+const SCHOOL_OF = {};
+GROUPS.forEach(g => { SCHOOL_OF[g.id] = g.schoolId; });
+
+const LS = {
+  auth: "ts_dash_auth_v2",
+  sessions: "ts_dash_sessions_v2",
+  theme: "ts_dash_theme_v2",
+  lang: "ts_dash_lang_v2"
+};
+
+const ICONS = {
+  hub: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  studio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.5L5.5 17a2.5 2.5 0 0 0 2.2 3.5h8.6a2.5 2.5 0 0 0 2.2-3.5L14 8.5V3"/><path d="M7.5 15h9"/></svg>',
+  final: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M22 20H2"/></svg>',
+  cert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.6 12.5 7 21l5-3 5 3-1.6-8.5"/></svg>',
+  logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>'
+};
+
+function readJSON(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch (e) { return fallback; }
+}
+function writeJSON(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+  catch (e) { toast(t("storageFull"), "bad"); return false; }
+}
+function readStr(key, fallback) {
+  try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+}
+function writeStr(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+let lang = readStr(LS.lang, "tr") === "en" ? "en" : "tr";
+let auth = readJSON(LS.auth, null);
+let activeGroup = auth && auth.groupId && canEdit(auth.groupId) ? auth.groupId : null;
+let view = "hub";
+let loginSchoolId = null;
+let wrongPicks = {};
+let chartGid = null;
+let chartRound = 0;
+let certGid = null;
+
+function t(k) {
+  const dict = I18N[lang] || I18N.tr;
+  return dict[k] !== undefined ? dict[k] : (I18N.tr[k] !== undefined ? I18N.tr[k] : k);
+}
+function esc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function schoolName(sid) {
+  const names = {
+    1: { tr: "Çınar Anadolu Lisesi", en: "Çınar High School" },
+    2: { tr: "Lycée Louis Armand", en: "Lycée Louis Armand" },
+    3: { tr: "Kocaeli Fen Lisesi", en: "Kocaeli Science High School" },
+    4: { tr: "Eskişehir 19 Mayıs Anadolu Lisesi", en: "Eskişehir 19 Mayıs High School" },
+    5: { tr: "Gravina High School", en: "Gravina High School" }
+  };
+  return (names[sid] || { tr: "Okul " + sid, en: "School " + sid })[lang];
+}
+function groupSchool(gid) { return SCHOOL_OF[gid]; }
+function schoolMeta(sid) { return SCHOOLS.find(s => s.id === sid); }
+function canEdit(gid) {
+  if (!auth || auth.role !== "school") return false;
+  return groupSchool(gid) === auth.schoolId;
+}
+function accessibleGroups() {
+  return GROUPS.filter(g => canEdit(g.id)).map(g => g.id);
+}
+
+/* ---------------- SESSIONS ---------------- */
+function allSessions() { return readJSON(LS.sessions, {}); }
+function getSession(gid) {
+  const all = allSessions();
+  const base = { round: 0, mistakes: 0, answers: [], scratchOrder: null, scratchOk: false, pyVals: null, pyOutput: null, pythonOk: false, code: null };
+  return Object.assign(base, all[gid] || {});
+}
+function saveSession(gid, patch) {
+  const all = allSessions();
+  all[gid] = Object.assign(getSession(gid), patch);
+  writeJSON(LS.sessions, all);
+  return all[gid];
+}
+function resetSession(gid) {
+  const all = allSessions();
+  delete all[gid];
+  writeJSON(LS.sessions, all);
+}
+
+/* ---------------- THEME / LANG / TOAST ---------------- */
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", readStr(LS.theme, "dark"));
+  const btn = $("#themeBtn");
+  if (btn) btn.textContent = readStr(LS.theme, "dark") === "dark" ? "☀️" : "🌙";
+}
+function toggleTheme() {
+  const next = readStr(LS.theme, "dark") === "dark" ? "light" : "dark";
+  writeStr(LS.theme, next);
+  applyTheme();
+  if (view === "final" && auth) setTimeout(function () { if (typeof drawChart === "function") drawChart(); }, 60);
+}
+function langSegHTML() {
+  return '<button data-lang="tr" class="' + (lang === "tr" ? "active" : "") + '">TR</button>' +
+         '<button data-lang="en" class="' + (lang === "en" ? "active" : "") + '">EN</button>';
+}
+function applyStatic() {
+  document.documentElement.lang = lang;
+  $$("[data-i]").forEach(el => { el.textContent = t(el.getAttribute("data-i")); });
+  const ll = $("#loginLang"), al = $("#appLang");
+  if (ll) ll.innerHTML = langSegHTML();
+  if (al) al.innerHTML = langSegHTML();
+  applyTheme();
+}
+function setLang(next) {
+  if (next !== "tr" && next !== "en") return;
+  if (next === lang) return;
+  lang = next;
+  writeStr(LS.lang, lang);
+  applyStatic();
+  if (auth) { renderShell(); renderView(); }
+  else renderLogin();
+}
+function toast(msg, kind) {
+  const wrap = $("#toastWrap");
+  if (!wrap) return;
+  const el = document.createElement("div");
+  el.className = "toast" + (kind ? " " + kind : "");
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity .25s"; }, 2600);
+  setTimeout(() => el.remove(), 2950);
+}
+function confetti() {
+  const colors = ["#5b7cfa", "#38bdf8", "#10b981", "#f59e0b", "#ef4444", "#a78bfa"];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.setProperty("--dur", (1.8 + Math.random() * 1.8) + "s");
+    c.style.animationDelay = (Math.random() * 0.4) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4300);
+  }
+}
+function openSide() {
+  $("#sidebar").classList.add("open");
+  $("#sideBackdrop").classList.remove("hidden");
+}
+function closeSide() {
+  $("#sidebar").classList.remove("open");
+  $("#sideBackdrop").classList.add("hidden");
+}
+
+/* ---------------- LOGIN ---------------- */
+function renderLogin() {
+  const pick = $("#schoolPick");
+  if (!pick) return;
+  pick.innerHTML = SCHOOLS.map(s =>
+    '<button type="button" class="school-btn ' + (loginSchoolId === s.id ? "selected" : "") + '" data-action="pick-school" data-sid="' + s.id + '">' +
+      '<span class="dot"></span>' +
+      '<span class="sb-text"><b>' + esc(schoolName(s.id)) + '</b><small>' + s.groups.length + ' ' + t("statGroups").toLowerCase() + ' · ' + t("groupWord") + ' ' + s.groups.join(", ") + '</small></span>' +
+      '<span class="chev">›</span>' +
+    '</button>'
+  ).join("");
+  $("#pwdBox").classList.toggle("hidden", loginSchoolId == null);
+  if (loginSchoolId != null) {
+    const sc = schoolMeta(loginSchoolId);
+    $("#schoolHint").textContent = t("demoPass") + ": " + sc.password;
+    $("#pwdInput").placeholder = "••••••";
+  }
+  $("#loginErr").textContent = "";
+}
+
+function pickSchool(sid) {
+  loginSchoolId = Number(sid);
+  renderLogin();
+  const inp = $("#pwdInput");
+  if (inp) setTimeout(() => inp.focus(), 60);
+}
+
+function doLogin() {
+  const err = $("#loginErr");
+  if (loginSchoolId == null) { err.textContent = t("noSchool"); return; }
+  const sc = schoolMeta(loginSchoolId);
+  const pw = ($("#pwdInput").value || "").trim();
+  if (pw !== sc.password) {
+    err.textContent = t("wrongPass");
+    const card = $(".login-card");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    return;
+  }
+  auth = { role: "school", schoolId: sc.id, groupId: sc.groups[0] };
+  activeGroup = sc.groups[0];
+  writeJSON(LS.auth, auth);
+  enterApp();
+}
+
+function enterApp() {
+  $("#loginView").classList.add("hidden");
+  $("#appView").classList.remove("hidden");
+  $("#loginErr").textContent = "";
+  go("hub");
+}
+
+function logout() {
+  auth = null;
+  activeGroup = null;
+  view = "hub";
+  loginSchoolId = null;
+  try { localStorage.removeItem(LS.auth); } catch (e) {}
+  $("#appView").classList.add("hidden");
+  $("#loginView").classList.remove("hidden");
+  closeSide();
+  renderLogin();
+  applyStatic();
+}
+
+/* ---------------- SHELL ---------------- */
+const VIEW_META = {
+  hub: { title: "navHub", sub: "hubSub" },
+  studio: { title: "navStudio", sub: "studioSub" },
+  final: { title: "navFinal", sub: "finalSub" },
+  certs: { title: "navCerts", sub: "certsSub" }
+};
+
+function renderShell() {
+  if (!auth) return;
+  const navDefs = [
+    ["hub", "navHub", "hub"],
+    ["studio", "navStudio", "studio"],
+    ["final", "navFinal", "final"],
+    ["certs", "navCerts", "cert"]
+  ];
+  $("#sideNav").innerHTML = navDefs.map(n =>
+    '<button class="nav-item ' + (view === n[0] ? "active" : "") + '" data-action="nav" data-view="' + n[0] + '">' +
+      ICONS[n[2]] + '<span>' + esc(t(n[1])) + '</span>' +
+    '</button>'
+  ).join("");
+
+  const access = accessibleGroups();
+  $("#sideGroups").innerHTML = access.length ? access.map(gid => {
+    const s = getSession(gid);
+    const mini = Array.from({ length: 5 }, (_, i) => '<i class="mini-dot ' + (i < s.round ? "on" : "") + '"></i>').join("");
+    const label = t("groupWord") + " " + gid;
+    return '<button class="group-link ' + (activeGroup === gid ? "active" : "") + '" data-action="open-group" data-gid="' + gid + '">' +
+      '<span>' + label + '</span><span class="mini-dots">' + mini + '</span></button>';
+  }).join("") : '<p class="hint" style="padding:0 10px">' + esc(t("noCerts")) + '</p>';
+
+  const name = schoolName(auth.schoolId);
+  const sub = activeGroup ? t("groupWord") + " " + activeGroup : t("yourSchool");
+  const initial = String(auth.schoolId);
+  $("#sideUser").innerHTML =
+    '<div class="avatar">' + initial + '</div>' +
+    '<div class="su-text"><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></div>' +
+    '<button class="icon-btn" data-action="logout" title="' + esc(t("logout")) + '">' + ICONS.logout + '</button>';
+
+  const meta = VIEW_META[view] || VIEW_META.hub;
+  $("#topTitle").textContent = t(meta.title);
+  if (view === "studio" && activeGroup) {
+    $("#topSub").textContent = schoolName(groupSchool(activeGroup)) + " · " + t("groupWord") + " " + activeGroup;
+  } else {
+    $("#topSub").textContent = t(meta.sub);
+  }
+  const badge = schoolName(auth.schoolId) + (activeGroup ? " · G" + activeGroup : "");
+  $("#topBadge").textContent = badge;
+  $("#themeBtn").textContent = readStr(LS.theme, "dark") === "dark" ? "☀️" : "🌙";
+}
+
+function go(v) {
+  if (!auth) return;
+  if (v === "studio" && !activeGroup) { toast(t("selectGroup"), "bad"); v = "hub"; }
+  if (v === "studio" && activeGroup && !canEdit(activeGroup)) { toast(t("groupLocked"), "bad"); v = "hub"; }
+  view = v;
+  closeSide();
+  renderShell();
+  renderView();
+  window.scrollTo(0, 0);
+}
+
+function renderView() {
+  const c = $("#content");
+  if (!c) return;
+  if (view === "studio") c.innerHTML = studioHTML();
+  else if (view === "final") c.innerHTML = finalHTML();
+  else if (view === "certs") c.innerHTML = certsHTML();
+  else c.innerHTML = hubHTML();
+  afterRender();
+}
+
+function setActiveGroup(gid) {
+  gid = Number(gid);
+  if (!canEdit(gid)) { toast(t("groupLocked"), "bad"); return; }
+  activeGroup = gid;
+  auth.groupId = gid;
+  writeJSON(LS.auth, auth);
+  go("studio");
+}
+
+/* ---------------- HUB ---------------- */
+function groupChipHTML(gid, can) {
+  const s = getSession(gid);
+  const dots = Array.from({ length: 5 }, (_, i) => '<i class="' + (i < s.round ? "on" : "") + '"></i>').join("");
+  const state = s.round >= 5 ? t("completed") : (s.round > 0 ? t("inProgress") : t("notStarted"));
+  return '<button class="group-chip ' + (can ? "" : "locked") + ' ' + (activeGroup === gid ? "active" : "") + '" data-action="open-group" data-gid="' + gid + '">' +
+    '<span class="gc-top"><b>' + t("groupWord") + ' ' + gid + '</b><span>' + (can ? (s.round >= 5 ? "✓" : "🔓") : "🔒") + '</span></span>' +
+    '<span class="dots">' + dots + '</span>' +
+    '<span class="gc-meta">' + s.round + '/5 · ' + esc(state) + '</span>' +
+  '</button>';
+}
+
+function hubHTML() {
+  const done = GROUPS.filter(g => getSession(g.id).round >= 5).length;
+  const certs = GROUPS.filter(g => getSession(g.id).code).length;
+  const strip = GROUPS.map(g => {
+    const s = getSession(g.id);
+    const cls = s.round >= 5 ? "f" : (activeGroup === g.id ? "cur" : "");
+    return '<span class="' + cls + '" title="' + t("groupWord") + ' ' + g.id + '">G' + g.id + '</span>';
+  }).join("");
+  const blocks = SCHOOLS.map(sc => {
+    const canAny = auth.schoolId === sc.id;
+    return '<div class="school-block ' + (canAny ? "" : "locked") + '">' +
+      '<div class="school-head"><b>' + esc(schoolName(sc.id)) + '</b>' +
+      '<span class="tag">' + esc(canAny ? t("yourSchool") : t("locked")) + '</span></div>' +
+      '<div class="group-grid">' + sc.groups.map(gid => groupChipHTML(gid, canAny)).join("") + '</div>' +
+    '</div>';
+  }).join("");
+
+  const name = schoolName(auth.schoolId);
+  return '<div class="page-head"><div><h1>' + esc(t("welcome")) + ', ' + esc(name) + '</h1><p>' + esc(t("hubSub")) + '</p></div>' +
+    '<div class="row-actions"><button class="btn g" data-action="nav" data-view="final">' + ICONS.final + '<span>' + esc(t("navFinal")) + '</span></button>' +
+    '<button class="btn" data-action="' + (activeGroup ? "open-group" : "nav") + '" ' + (activeGroup ? 'data-gid="' + activeGroup + '"' : 'data-view="studio"') + '>' + ICONS.studio + '<span>' + esc(t("navStudio")) + '</span></button></div></div>' +
+    '<div class="puzzle-strip">' + strip + '</div>' +
+    '<div class="stats">' +
+      '<div class="stat"><small>' + esc(t("statSchools")) + '</small><b class="acc">5</b></div>' +
+      '<div class="stat"><small>' + esc(t("statGroups")) + '</small><b>14</b></div>' +
+      '<div class="stat"><small>' + esc(t("statDone")) + '</small><b class="ok">' + done + '</b></div>' +
+      '<div class="stat"><small>' + esc(t("statCerts")) + '</small><b>' + certs + '</b></div>' +
+    '</div>' +
+    '<div class="card" style="margin-bottom:16px"><h3>' + esc(t("howTitle")) + '</h3>' +
+      '<div class="how-grid">' +
+        '<div class="how-step"><span class="n">1</span><b>' + esc(t("how1t")) + '</b>' + esc(t("how1d")) + '</div>' +
+        '<div class="how-step"><span class="n">2</span><b>' + esc(t("how2t")) + '</b>' + esc(t("how2d")) + '</div>' +
+        '<div class="how-step"><span class="n">3</span><b>' + esc(t("how3t")) + '</b>' + esc(t("how3d")) + '</div>' +
+        '<div class="how-step"><span class="n">4</span><b>' + esc(t("how4t")) + '</b>' + esc(t("how4d")) + '</div>' +
+      '</div></div>' +
+    '<div class="school-head" style="margin:2px 2px 10px"><b style="font-size:1.05rem">' + esc(t("schoolsTitle")) + '</b></div>' +
+    '<div class="schools">' + blocks + '</div>';
+}
+
+/* ---------------- EVENTS ---------------- */
+function answerAction(btn) {
+  const gid = activeGroup;
+  if (!gid) return;
+  const s = getSession(gid);
+  if (s.round >= 5) return;
+  const ch = challengeFor(gid, s.round);
+  const val = Number(btn.getAttribute("data-val"));
+  if (val === ch.answer) {
+    btn.classList.add("good");
+    $$(".opt", $("#gameCard")).forEach(b => { b.disabled = true; });
+    const msg = $("#gameMsg");
+    if (msg) { msg.className = "msg ok"; msg.textContent = t("correct"); }
+    const answers = (s.answers || []).concat([{ t: ch.t, n: ch.n, answer: ch.answer, type: ch.type }]);
+    saveSession(gid, { round: s.round + 1, answers: answers });
+    delete wrongPicks[gid + "-" + s.round];
+    const finish = s.round + 1 >= 5;
+    setTimeout(() => {
+      renderShell();
+      renderView();
+      if (finish) { toast(t("doneToast"), "ok"); confetti(); }
+    }, 720);
+  } else {
+    const key = gid + "-" + s.round;
+    if (!wrongPicks[key]) wrongPicks[key] = [];
+    if (wrongPicks[key].indexOf(val) === -1) wrongPicks[key].push(val);
+    btn.classList.add("bad");
+    btn.disabled = true;
+    saveSession(gid, { mistakes: s.mistakes + 1 });
+    const count = $("#mistakeCount");
+    if (count) count.textContent = String(s.mistakes + 1);
+    const msg = $("#gameMsg");
+    if (msg) { msg.className = "msg bad"; msg.innerHTML = esc(t("wrong")) + " · " + esc(t("mistakes")) + ': <b id="mistakeCount">' + (s.mistakes + 1) + '</b>'; }
+    const card = $("#gameCard");
+    if (card) { card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); }
+  }
+}
+
+/* ---------------- SCRATCH DRAG & DROP ---------------- */
+let dragBid = null;
+let selectedBid = null;
+
+function scratchBlockDefs(ch) {
+  const tr = lang === "tr";
+  return [
+    { cls: "ev", lvl: 0, text: tr ? "Yeşil bayrağa tıklandığında" : "when green flag clicked" },
+    { cls: "var", lvl: 0, text: (tr ? "istenen = " : "set wanted to ") + ch.t },
+    { cls: "var", lvl: 0, text: (tr ? "toplam = " : "set total to ") + ch.n },
+    { cls: "op", lvl: 0, text: tr ? "teorik = (istenen / toplam) * 100" : "set theoretical to (wanted / total) * 100" },
+    { cls: "sen", lvl: 0, text: tr ? '"Kaç deney?" sor ve bekle' : 'ask "How many trials?" and wait' },
+    { cls: "var", lvl: 0, text: tr ? "deney = cevap" : "set trials to answer" },
+    { cls: "var", lvl: 0, text: tr ? "başarı = 0" : "set success to 0" },
+    { cls: "ctl", lvl: 0, text: tr ? "deney kez tekrarla" : "repeat trials" },
+    { cls: "ctl", lvl: 1, text: tr ? "eğer rastgele(1, toplam) ≤ istenen ise" : "if pick random 1 to total <= wanted then" },
+    { cls: "var", lvl: 2, text: tr ? "başarı = başarı + 1" : "change success by 1" },
+    { cls: "op", lvl: 0, text: tr ? "deneysel = (başarı / deney) * 100" : "set experimental to (success / trials) * 100" },
+    { cls: "look", lvl: 0, text: tr ? 'ekrana "Teorik: %" ve "Deney: %" yaz' : 'say "Theoretical: %" and "Experimental: %"' }
+  ];
+}
+
+function shuffledIds(n, seed) {
+  const ids = Array.from({ length: n }, (_, i) => i);
+  let s = (seed >>> 0) || 1;
+  for (let i = n - 1; i > 0; i--) {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    const j = s % (i + 1);
+    const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+  }
+  if (ids.every((v, i) => v === i)) ids.push(ids.shift());
+  return ids;
+}
+
+function scratchOrderFor(gid, ch, s) {
+  const n = 12;
+  if (Array.isArray(s.scratchOrder) && s.scratchOrder.length === n) {
+    const seen = {};
+    const valid = s.scratchOrder.every(v => Number.isInteger(v) && v >= 0 && v < n && !seen[v] && (seen[v] = true));
+    if (valid) return s.scratchOrder;
+  }
+  const order = shuffledIds(n, gid * 7919 + ch.r * 101 + ch.t * 13 + ch.n * 3);
+  saveSession(gid, { scratchOrder: order });
+  return order;
+}
+
+function scratchBuilderHTML(gid, ch, s) {
+  const defs = scratchBlockDefs(ch);
+  const order = scratchOrderFor(gid, ch, s);
+  const blocks = order.map(id => {
+    const d = defs[id];
+    return '<div class="sblock ' + d.cls + (d.lvl ? " lvl" + d.lvl : "") + '" draggable="' + (s.scratchOk ? "false" : "true") + '" data-bid="' + id + '" tabindex="0">' +
+      '<span class="grip">⠿</span><span class="sbn">' + (id + 1) + '</span><span class="sbt">' + esc(d.text) + '</span></div>';
+  }).join("");
+  return '<div class="scratch-builder" id="scratchList">' + blocks + '</div>' +
+    '<div class="scratch-tools">' +
+      '<button class="btn sm" data-action="verify-scratch">' + esc(t("scratchVerify")) + '</button>' +
+      (s.scratchOk ? '' : '<button class="btn g sm" data-action="shuffle-scratch">' + esc(t("scratchShuffle")) + '</button>') +
+    '</div>' +
+    '<p class="msg ' + (s.scratchOk ? "ok" : "") + '" id="scratchMsg">' + esc(s.scratchOk ? t("scratchOk") : t("scratchHint")) + '</p>';
+}
+
+function persistScratchOrder() {
+  const gid = activeGroup;
+  if (!gid || !canEdit(gid)) return;
+  const list = $("#scratchList");
+  if (!list) return;
+  const order = $$(".sblock", list).map(el => Number(el.getAttribute("data-bid")));
+  saveSession(gid, { scratchOrder: order });
+  const s = getSession(gid);
+  if (!s.scratchOk) {
+    const msg = $("#scratchMsg");
+    if (msg) { msg.className = "msg"; msg.textContent = t("scratchHint"); }
+  }
+}
+
+function clearSelectedBlock() {
+  selectedBid = null;
+  $$("#scratchList .sblock.selected").forEach(el => el.classList.remove("selected"));
+}
+
+function verifyScratch() {
+  const gid = activeGroup;
+  if (!gid || !canEdit(gid)) return;
+  const list = $("#scratchList");
+  if (!list) return;
+  const ch = challengeFor(gid, 4);
+  const order = $$(".sblock", list).map(el => Number(el.getAttribute("data-bid")));
+  const good = order.length === scratchBlockDefs(ch).length && order.every((v, i) => v === i);
+  saveSession(gid, { scratchOrder: order, scratchOk: good });
+  if (good) {
+    clearSelectedBlock();
+    toast(t("scratchOk"), "ok");
+    confetti();
+    renderView();
+  } else {
+    const msg = $("#scratchMsg");
+    if (msg) { msg.className = "msg bad"; msg.textContent = t("scratchNo"); }
+    list.classList.remove("shake"); void list.offsetWidth; list.classList.add("shake");
+  }
+}
+
+function shuffleScratch() {
+  const gid = activeGroup;
+  if (!gid || !canEdit(gid)) return;
+  const order = shuffledIds(12, Date.now() % 99991 + gid * 131);
+  saveSession(gid, { scratchOrder: order, scratchOk: false });
+  clearSelectedBlock();
+  renderView();
+}
+
+function resetGroupAction() {
+  const gid = activeGroup;
+  if (!gid || !canEdit(gid)) return;
+  if (!window.confirm(t("resetConfirm"))) return;
+  resetSession(gid);
+  Object.keys(wrongPicks).forEach(k => { if (k.indexOf(gid + "-") === 0) delete wrongPicks[k]; });
+  toast(t("resetToast"), "gold");
+  renderView();
+}
+
+function doPickSchool(sid) { pickSchool(sid); }
+
+document.addEventListener("click", function (e) {
+  const langBtn = e.target.closest("[data-lang]");
+  if (langBtn) { setLang(langBtn.getAttribute("data-lang")); return; }
+
+  const el = e.target.closest("[data-action]");
+  if (!el) {
+    if (e.target.id === "sideBackdrop") closeSide();
+    return;
+  }
+  const action = el.getAttribute("data-action");
+  switch (action) {
+    case "open-side": openSide(); break;
+    case "close-side": closeSide(); break;
+    case "toggle-theme": toggleTheme(); break;
+    case "logout": logout(); break;
+    case "pick-school": doPickSchool(el.getAttribute("data-sid")); break;
+    case "login": doLogin(); break;
+    case "nav": go(el.getAttribute("data-view")); break;
+    case "open-group": setActiveGroup(el.getAttribute("data-gid")); break;
+    case "answer": answerAction(el); break;
+    case "verify-scratch": verifyScratch(); break;
+    case "shuffle-scratch": shuffleScratch(); break;
+    case "run-py": runPython(); break;
+    case "copy-output": copyPythonOutput(); break;
+    case "reset-group": resetGroupAction(); break;
+    case "copy-py": copyPython(); break;
+    case "download-py": downloadPython(); break;
+    case "open-cert": openCert(el.getAttribute("data-gid")); break;
+    case "close-cert": closeCert(); break;
+    case "download-cert": downloadCert(); break;
+    case "print-cert": printCert(); break;
+    case "pick-chart-group": chartGid = Number(el.getAttribute("data-gid")); renderView(); break;
+  }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter") return;
+  if (e.target && e.target.id === "pwdInput") doLogin();
+});
+
+document.addEventListener("change", function (e) {
+  const target = e.target;
+  if (!target) return;
+  if (target.id === "chartGroupSel") { chartGid = Number(target.value); renderView(); }
+  if (target.id === "chartRoundSel") { chartRound = Number(target.value); renderView(); }
+});
+
+document.addEventListener("input", function (e) {
+  const target = e.target;
+  if (!target || !target.classList || !target.classList.contains("py-gap")) return;
+  target.classList.remove("bad");
+  const gid = activeGroup;
+  if (!gid || !canEdit(gid)) return;
+  const s = getSession(gid);
+  const vals = Object.assign({}, s.pyVals || {});
+  vals[target.getAttribute("data-gap")] = target.value.trim();
+  if (s.pythonOk) {
+    saveSession(gid, { pythonOk: false, pyVals: vals, pyOutput: null });
+    const card = target.closest(".card");
+    if (card) {
+      const out = card.querySelector(".py-out");
+      if (out) out.remove();
+      const msg = card.querySelector("#pyMsg");
+      if (msg) { msg.className = "msg"; msg.textContent = t("pyGaps"); }
+    }
+  } else saveSession(gid, { pyVals: vals });
+});
+
+/* drag & drop for Scratch blocks */
+document.addEventListener("dragstart", function (e) {
+  const el = e.target.closest ? e.target.closest("#scratchList .sblock") : null;
+  if (!el || el.getAttribute("draggable") === "false") { e.preventDefault(); return; }
+  dragBid = Number(el.getAttribute("data-bid"));
+  el.classList.add("dragging");
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = "move";
+    try { e.dataTransfer.setData("text/plain", String(dragBid)); } catch (err) {}
+  }
+});
+
+document.addEventListener("dragend", function (e) {
+  const el = e.target.closest ? e.target.closest("#scratchList .sblock") : null;
+  if (el) el.classList.remove("dragging");
+  $$("#scratchList .sblock").forEach(b => b.classList.remove("drag-over"));
+  dragBid = null;
+});
+
+document.addEventListener("dragover", function (e) {
+  const list = e.target.closest ? e.target.closest("#scratchList") : null;
+  if (!list) return;
+  e.preventDefault();
+  $$("#scratchList .sblock").forEach(b => b.classList.remove("drag-over"));
+  const over = e.target.closest(".sblock");
+  if (over && Number(over.getAttribute("data-bid")) !== dragBid) over.classList.add("drag-over");
+});
+
+document.addEventListener("drop", function (e) {
+  const list = e.target.closest ? e.target.closest("#scratchList") : null;
+  if (!list) return;
+  e.preventDefault();
+  const over = e.target.closest(".sblock");
+  const from = dragBid == null ? null : $("#scratchList .sblock[data-bid='" + dragBid + "']");
+  if (from && over && from !== over) {
+    const rect = over.getBoundingClientRect();
+    if (e.clientY > rect.top + rect.height / 2) over.after(from); else over.before(from);
+  } else if (from && !over) {
+    list.appendChild(from);
+  }
+  $$("#scratchList .sblock").forEach(b => b.classList.remove("drag-over"));
+  dragBid = null;
+  persistScratchOrder();
+});
+
+/* touch-friendly tap-to-swap for Scratch blocks */
+document.addEventListener("click", function (e) {
+  const block = e.target.closest ? e.target.closest("#scratchList .sblock") : null;
+  if (!block) { if (selectedBid != null) clearSelectedBlock(); return; }
+  if (block.getAttribute("draggable") === "false") return;
+  const bid = Number(block.getAttribute("data-bid"));
+  if (selectedBid == null) {
+    selectedBid = bid;
+    block.classList.add("selected");
+    return;
+  }
+  if (selectedBid === bid) { clearSelectedBlock(); return; }
+  const first = $("#scratchList .sblock[data-bid='" + selectedBid + "']");
+  if (first && first !== block) {
+    const marker = document.createElement("span");
+    marker.style.display = "none";
+    first.parentNode.insertBefore(marker, first);
+    block.parentNode.insertBefore(first, block);
+    marker.parentNode.insertBefore(block, marker);
+    marker.remove();
+    persistScratchOrder();
+  }
+  clearSelectedBlock();
+});
+
+/* ---------------- CHALLENGES ---------------- */
+const TOKEN_NAMES = {
+  tr: { red: "Kırmızı", blue: "Mavi", gold: "Altın", silver: "Gümüş", apple: "Elma", orange: "Portakal", gem: "Hazine", box: "Boş sandık" },
+  en: { red: "Red", blue: "Blue", gold: "Gold", silver: "Silver", apple: "Apple", orange: "Orange", gem: "Treasure", box: "Empty chest" }
+};
+function tokenName(key) { return (TOKEN_NAMES[lang] || TOKEN_NAMES.tr)[key] || key; }
+
+function optionSet(answer, tCount, nCount, seed) {
+  const set = [answer];
+  const cands = [
+    answer + 10, answer - 10,
+    Math.round(((nCount - tCount) / nCount) * 100),
+    Math.round((tCount / (nCount + 1)) * 100),
+    Math.round(((tCount + 1) / nCount) * 100),
+    answer + 15, answer - 15, answer + 7
+  ];
+  let s = seed;
+  for (let i = 0; i < cands.length && set.length < 3; i++) {
+    s = (s * 9301 + 49297) % 233280;
+    const v = cands[(i + (s % cands.length)) % cands.length];
+    if (v > 0 && v < 100 && set.indexOf(v) === -1) set.push(v);
+  }
+  let k = 1;
+  while (set.length < 3) {
+    const v = answer + k * 9;
+    const w = v < 100 ? v : Math.max(1, answer - k * 9);
+    if (set.indexOf(w) === -1) set.push(w);
+    k++;
+  }
+  for (let i = set.length - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = s % (i + 1);
+    const tmp = set[i]; set[i] = set[j]; set[j] = tmp;
+  }
+  return set;
+}
+
+function challengeFor(gid, r) {
+  const g = gid;
+  let tCount, nCount, type, titleTr, titleEn, qTr, qEn, visual;
+  if (r === 0) {
+    const red = 3 + (g * 2) % 7;
+    const blue = 4 + g % 6;
+    tCount = red; nCount = red + blue; type = "marbles";
+    titleTr = "Renkli Taşlar"; titleEn = "Colored Marbles";
+    qTr = "Torbada " + red + " kırmızı ve " + blue + " mavi taş var. Rastgele çekilen bir taşın kırmızı olma olasılığı yüzde kaçtır?";
+    qEn = "A bag has " + red + " red and " + blue + " blue marbles. What is the percentage probability that a randomly drawn marble is red?";
+    visual = { kind: "marbles", a: { key: "red", count: red }, b: { key: "blue", count: blue } };
+  } else if (r === 1) {
+    const total = 10 + (g % 5) * 2;
+    const gold = 2 + g % 4;
+    tCount = gold; nCount = total; type = "keys";
+    titleTr = "Altın Anahtarlar"; titleEn = "Golden Keys";
+    qTr = "Kutuda " + total + " anahtar var. Bunlardan " + gold + " tanesi altın. Rastgele çekilen anahtarın altın olma olasılığı yüzde kaçtır?";
+    qEn = "A box has " + total + " keys and " + gold + " of them are golden. What is the percentage probability of drawing a golden key?";
+    visual = { kind: "keys", a: { key: "gold", count: gold }, b: { key: "silver", count: total - gold } };
+  } else if (r === 2) {
+    const n2 = 10 + g % 8;
+    const d = 3 + g % 3;
+    tCount = Math.floor(n2 / d); nCount = n2; type = "cards";
+    titleTr = "Sayı Kartları"; titleEn = "Number Cards";
+    const sufTr = d === 3 ? "3'ün" : d === 4 ? "4'ün" : "5'in";
+    qTr = "1'den " + n2 + "'e kadar numaralı kartlar var. Rastgele çekilen kartın " + sufTr + " katı olma olasılığı yüzde kaçtır?";
+    qEn = "There are cards numbered 1 to " + n2 + ". What is the percentage probability that a random card is a multiple of " + d + "?";
+    visual = { kind: "cards", d: d };
+  } else if (r === 3) {
+    const apples = 4 + g % 5;
+    const oranges = 3 + (g * 3) % 6;
+    tCount = apples; nCount = apples + oranges; type = "fruit";
+    titleTr = "Meyve Sepeti"; titleEn = "Fruit Basket";
+    qTr = "Sepette " + apples + " elma ve " + oranges + " portakal var. Rastgele alınan meyvenin elma olma olasılığı yüzde kaçtır?";
+    qEn = "A basket has " + apples + " apples and " + oranges + " oranges. What is the percentage probability that a random fruit is an apple?";
+    visual = { kind: "fruit", a: { key: "apple", count: apples }, b: { key: "orange", count: oranges } };
+  } else {
+    const win = 2 + g % 5;
+    tCount = win; nCount = 14; type = "chest";
+    titleTr = "Final Sandığı"; titleEn = "Final Chest";
+    qTr = "14 sandıktan " + win + " tanesinde hazine var. Rastgele açılan bir sandıktan hazine çıkma olasılığı yüzde kaçtır?";
+    qEn = "There are 14 chests and " + win + " of them contain treasure. What is the percentage probability of opening a treasure chest?";
+    visual = { kind: "chest", a: { key: "gem", count: win }, b: { key: "box", count: 14 - win } };
+  }
+  const answer = Math.round((tCount / nCount) * 100);
+  return {
+    gid: g, r: r, type: type, t: tCount, n: nCount, answer: answer,
+    opts: optionSet(answer, tCount, nCount, g * 37 + r * 101),
+    title: { tr: titleTr, en: titleEn },
+    q: { tr: qTr, en: qEn },
+    visual: visual
+  };
+}
+
+function tokenEl(kind, key) {
+  if (kind === "marbles") return '<span class="token-dot ' + key + '"></span>';
+  const em = {
+    keys: { gold: "🔑", silver: "🔑" },
+    fruit: { apple: "🍎", orange: "🍊" },
+    chest: { gem: "💎", box: "📦" }
+  }[kind][key];
+  return '<span class="token-emoji ' + key + '">' + em + '</span>';
+}
+
+function visualHTML(ch) {
+  const v = ch.visual;
+  if (v.kind === "cards") {
+    const cards = Array.from({ length: ch.n }, (_, i) => {
+      const num = i + 1;
+      return '<span class="num-card ' + (num % v.d === 0 ? "hit" : "") + '">' + num + '</span>';
+    }).join("");
+    const note = lang === "tr" ? v.d + "'in katları işaretli" : "multiples of " + v.d + " highlighted";
+    return '<div class="num-cards">' + cards + '</div><div class="legend"><span>' + esc(note) + '</span></div>';
+  }
+  const group = (item) => Array.from({ length: item.count }, () => tokenEl(v.kind, item.key)).join("");
+  return '<div class="tokens">' + group(v.a) + group(v.b) + '</div>' +
+    '<div class="legend"><span>' + esc(tokenName(v.a.key)) + ': <b>' + v.a.count + '</b></span>' +
+    '<span>' + esc(tokenName(v.b.key)) + ': <b>' + v.b.count + '</b></span></div>';
+}
+
+/* ---------------- STUDIO ---------------- */
+function roundTrackHTML(s) {
+  return '<div class="round-track">' + Array.from({ length: 5 }, (_, i) => {
+    const cls = i < s.round ? "done" : (i === s.round ? "cur" : "");
+    return '<div class="rt ' + cls + '"><span>' + (i < s.round ? "✓" : (i + 1)) + '</span><small>' + esc(t("roundWord")) + ' ' + (i + 1) + '</small></div>';
+  }).join("") + '</div>';
+}
+
+function gameHTML(ch, s) {
+  const key = ch.gid + "-" + ch.r;
+  const wrong = wrongPicks[key] || [];
+  const opts = ch.opts.map((v, i) => {
+    const bad = wrong.indexOf(v) !== -1;
+    const label = lang === "tr" ? "%" + v : v + "%";
+    return '<button class="opt ' + (bad ? "bad" : "") + '" data-action="answer" data-val="' + v + '" ' + (bad ? "disabled" : "") + '>' +
+      '<b>' + "ABC"[i] + '</b><span>' + label + '</span></button>';
+  }).join("");
+  return '<div class="card" id="gameCard">' +
+    '<span class="round-badge">' + esc(t("roundWord")) + ' ' + (s.round + 1) + ' / 5</span>' +
+    '<h3 class="game-type">' + esc(ch.title[lang]) + '</h3>' +
+    '<p class="muted">' + esc(t("pickAnswer")) + '</p>' +
+    visualHTML(ch) +
+    '<p class="q">' + esc(ch.q[lang]) + '</p>' +
+    '<div class="opts">' + opts + '</div>' +
+    '<div class="msg" id="gameMsg">' + esc(t("mistakes")) + ': <b id="mistakeCount">' + s.mistakes + '</b></div>' +
+  '</div>';
+}
+
+function finishHTML(gid, s) {
+  const rows = (s.answers || []).map((a, i) => {
+    const ch = challengeFor(gid, i);
+    return '<tr><td>' + esc(t("roundWord")) + ' ' + (i + 1) + '</td><td>' + esc(ch.title[lang]) + '</td><td>' + a.t + '/' + a.n + '</td><td><b>' + (lang === "tr" ? "%" : "") + a.answer + (lang === "en" ? "%" : "") + '</b></td></tr>';
+  }).join("");
+  const avg = s.answers && s.answers.length ? Math.round(s.answers.reduce((x, a) => x + a.answer, 0) / s.answers.length) : 0;
+  return '<div class="card finish">' +
+    '<div class="big">🏆</div>' +
+    '<h3>' + esc(t("finishTitle")) + '</h3>' +
+    '<p class="muted">' + esc(t("finishSub")) + '</p>' +
+    '<div class="finish-stats">' +
+      '<div><b>5/5</b><small>' + esc(t("reqGame")) + '</small></div>' +
+      '<div><b>' + (lang === "tr" ? "%" : "") + avg + (lang === "en" ? "%" : "") + '</b><small>' + esc(t("certAvg")) + '</small></div>' +
+      '<div><b>' + s.mistakes + '</b><small>' + esc(t("mistakes")) + '</small></div>' +
+    '</div>' +
+    '<table class="table"><thead><tr><th>' + esc(t("roundWord")) + '</th><th>' + esc(t("summary")) + '</th><th>t/n</th><th>' + esc(t("yourAnswer")) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+  '</div>';
+}
+
+/* ---------------- PYTHON GAP EXERCISE ---------------- */
+const PY_GAPS = ["istenen", "toplam", "deney", "basari"];
+
+function pyTemplate() {
+  const tr = lang === "tr";
+  const theo = tr ? "Teorik" : "Theoretical";
+  const exp = tr ? "Deney" : "Experimental";
+  return [
+    tr ? "# Olasılık Hesaplayıcı" : "# Probability Calculator",
+    "import random", "",
+    "istenen = {istenen}",
+    "toplam = {toplam}",
+    "deney = {deney}", "",
+    "teorik = (istenen / toplam) * 100",
+    "basari = {basari}", "",
+    "for i in range(deney):",
+    "    sonuc = random.randint(1, toplam)",
+    "    if sonuc <= istenen:",
+    "        basari = basari + 1", "",
+    "deneysel = (basari / deney) * 100",
+    'print("' + theo + ': %" + str(round(teorik, 2)))',
+    'print("' + exp + ': %" + str(round(deneysel, 2)))', "",
+    tr ? "# Sonucu dosyaya kaydet" : "# Save the result to a file",
+    'with open("sonuc.txt", "w", encoding="utf-8") as f:',
+    '    f.write("' + theo + ': %" + str(round(teorik, 2)) + "\\n")',
+    '    f.write("' + exp + ': %" + str(round(deneysel, 2)) + "\\n")', "",
+    tr ? 'print("Bitti! sonuc.txt hazır.")' : 'print("Done! sonuc.txt is ready.")'
+  ];
+}
+
+function pyCodeSolved(vals) {
+  return pyTemplate().map(line => line.replace(/\{(\w+)\}/g, function (m, key) {
+    const v = vals && vals[key];
+    return v == null || v === "" ? "?" : v;
+  })).join("\n");
+}
+
+function pyCodeHTML(s) {
+  const vals = s.pyVals || {};
+  return pyTemplate().map(line => {
+    let out = esc(line);
+    PY_GAPS.forEach(g => {
+      out = out.split("{" + g + "}").join(
+        '<input class="py-gap" data-gap="' + g + '" inputmode="numeric" autocomplete="off" value="' + esc(vals[g] || "") + '" placeholder="?" aria-label="' + g + '">'
+      );
+    });
+    return out;
+  }).join("\n");
+}
+
+function pythonCardHTML(ch, s) {
+  const solved = !!s.pythonOk;
+  return '<div class="card"><h3>' + esc(t("pythonTitle")) + '</h3><p class="muted">' + esc(t("pythonSub")) + '</p>' +
+    '<p class="py-task"><b>' + esc(t("taskLabel")) + ':</b> ' + esc(ch.q[lang]) + '</p>' +
+    '<pre class="code py-code" id="pyCode">' + pyCodeHTML(s) + '</pre>' +
+    '<div class="row-actions">' +
+      '<button class="btn sm" data-action="run-py">' + esc(solved ? t("runAgain") : t("runPy")) + '</button>' +
+      '<button class="btn g sm" data-action="copy-py">' + esc(t("copyCode")) + '</button>' +
+      '<button class="btn g sm" data-action="download-py">' + esc(t("downloadPy")) + '</button>' +
+    '</div>' +
+    '<p class="msg ' + (solved ? "ok" : "") + '" id="pyMsg">' + esc(solved ? t("pyCongrats") : t("pyGaps")) + '</p>' +
+    (solved && s.pyOutput
+      ? '<div class="py-out"><b>' + esc(t("pyOutput")) + '</b><pre class="py-output">' + esc(s.pyOutput) + '</pre>' +
+        '<button class="btn g sm" data-action="copy-output">' + esc(t("copyOutput")) + '</button></div>'
+      : '') +
+  '</div>';
+}
+
+function certCardHTML(s) {
+  const req = { game: s.round >= 5, scratch: !!s.scratchOk, python: !!s.pythonOk };
+  const ready = req.game && req.scratch && req.python;
+  return '<div class="card"><h3>' + esc(t("certTitle")) + '</h3><p class="muted">' + esc(t("certSub")) + '</p>' +
+    '<ul class="req-list">' +
+      '<li class="' + (req.game ? "ok" : "") + '"><span>' + (req.game ? "✓" : "○") + '</span>' + esc(t("reqGame")) + '</li>' +
+      '<li class="' + (req.scratch ? "ok" : "") + '"><span>' + (req.scratch ? "✓" : "○") + '</span>' + esc(t("reqScratch")) + '</li>' +
+      '<li class="' + (req.python ? "ok" : "") + '"><span>' + (req.python ? "✓" : "○") + '</span>' + esc(t("reqPython")) + '</li>' +
+    '</ul>' +
+    '<button class="btn full" data-action="open-cert" ' + (ready ? "" : "disabled") + '>' + ICONS.cert + '<span>' + esc(t("certBtn")) + '</span></button>' +
+    (!ready ? '<p class="hint">' + esc(t("certLocked")) + '</p>' : '') +
+  '</div>';
+}
+
+function studioHTML() {
+  if (!activeGroup || !canEdit(activeGroup)) {
+    return '<div class="card"><h3>' + esc(t("selectGroup")) + '</h3><p class="muted">' + esc(t("hubSub")) + '</p>' +
+      '<button class="btn" data-action="nav" data-view="hub">' + esc(t("navHub")) + '</button></div>';
+  }
+  const gid = activeGroup;
+  const s = getSession(gid);
+  const gameCh = challengeFor(gid, Math.min(s.round, 4));
+  const ch = challengeFor(gid, 4);
+  const left = s.round >= 5 ? finishHTML(gid, s) : gameHTML(gameCh, s);
+  const coding = s.round >= 5
+    ? '<div class="card"><h3>' + esc(t("scratchTitle")) + '</h3><p class="muted">' + esc(t("scratchSub")) + '</p>' +
+        scratchBuilderHTML(gid, ch, s) + '</div>' +
+      pythonCardHTML(ch, s)
+    : '<div class="card"><h3>' + esc(t("scratchTitle")) + '</h3><p class="muted">' + esc(t("scratchSub")) + '</p>' +
+        '<p class="hint">🔒 ' + esc(t("unlockAfter")) + '</p></div>' +
+      '<div class="card"><h3>' + esc(t("pythonTitle")) + '</h3><p class="muted">' + esc(t("pythonSub")) + '</p>' +
+        '<p class="hint">🔒 ' + esc(t("unlockAfter")) + '</p></div>';
+  return '<div class="page-head"><div><h1>' + esc(t("studioTitle")) + ' · ' + esc(t("groupWord")) + ' ' + gid + '</h1>' +
+      '<p>' + esc(schoolName(groupSchool(gid))) + ' · ' + esc(t("studioSub")) + '</p></div>' +
+      '<div class="row-actions"><button class="btn g" data-action="nav" data-view="hub">' + esc(t("navHub")) + '</button>' +
+      '<button class="btn g danger" data-action="reset-group">' + esc(t("reset")) + '</button></div></div>' +
+    roundTrackHTML(s) +
+    '<div class="cols-2"><div class="stack">' + left + '</div><div class="stack">' +
+      coding +
+      certCardHTML(s) +
+    '</div></div>';
+}
+
+function copyText(text) {
+  function fallback() {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast(t("copied"), "ok"); }
+    catch (e) { toast(t("copy") + " ✕", "bad"); }
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast(t("copied"), "ok")).catch(fallback);
+  } else fallback();
+}
+
+function currentPyVals() {
+  const vals = {};
+  const inputs = $$("#pyCode .py-gap");
+  if (inputs.length) {
+    inputs.forEach(inp => { vals[inp.getAttribute("data-gap")] = (inp.value || "").trim(); });
+  } else if (activeGroup) {
+    const s = getSession(activeGroup);
+    if (s.pyVals) Object.assign(vals, s.pyVals);
+  }
+  return vals;
+}
+
+function copyPython() {
+  if (!activeGroup) return;
+  copyText(pyCodeSolved(currentPyVals()));
+}
+
+function downloadPython() {
+  if (!activeGroup) return;
+  const blob = new Blob([pyCodeSolved(currentPyVals())], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "hesapla_grup_" + activeGroup + ".py";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function copyPythonOutput() {
+  if (!activeGroup) return;
+  const s = getSession(activeGroup);
+  if (s.pyOutput) copyText(s.pyOutput);
+}
+
+function runPython() {
+  const gid = activeGroup;
+  if (!gid || !canEdit(gid)) return;
+  const ch = challengeFor(gid, 4);
+  const inputs = $$("#pyCode .py-gap");
+  if (!inputs.length) return;
+  const vals = {};
+  inputs.forEach(inp => { vals[inp.getAttribute("data-gap")] = (inp.value || "").trim(); });
+  const trials = Number(vals.deney);
+  const flags = {
+    istenen: vals.istenen !== "" && Number(vals.istenen) === ch.t,
+    toplam: vals.toplam !== "" && Number(vals.toplam) === ch.n,
+    deney: vals.deney !== "" && Number.isInteger(trials) && trials >= 100 && trials <= 1000000,
+    basari: vals.basari !== "" && Number(vals.basari) === 0
+  };
+  inputs.forEach(inp => inp.classList.toggle("bad", !flags[inp.getAttribute("data-gap")]));
+  if (!Object.keys(flags).every(k => flags[k])) {
+    const wrong = [];
+    if (!flags.istenen) wrong.push("istenen = " + ch.t);
+    if (!flags.toplam) wrong.push("toplam = " + ch.n);
+    if (!flags.deney) wrong.push(lang === "tr" ? "deney ≥ 100" : "deney ≥ 100");
+    if (!flags.basari) wrong.push("basari = 0");
+    const detail = wrong.join(" · ");
+    const msg = $("#pyMsg");
+    if (msg) { msg.className = "msg bad"; msg.textContent = t("pyCheck") + (detail ? " " + detail : ""); }
+    toast(t("pyCheck"), "bad");
+    return;
+  }
+  const runTrials = trials;
+  let success = 0;
+  for (let i = 0; i < runTrials; i++) {
+    if (Math.floor(Math.random() * ch.n) + 1 <= ch.t) success++;
+  }
+  const theo = lang === "tr" ? "Teorik" : "Theoretical";
+  const exp = lang === "tr" ? "Deney" : "Experimental";
+  const output = theo + ": %" + (ch.t / ch.n * 100).toFixed(2) + "\n" + exp + ": %" + (success / runTrials * 100).toFixed(2);
+  saveSession(gid, { pythonOk: true, pyVals: vals, pyOutput: output });
+  toast(t("pyCongrats"), "ok");
+  confetti();
+  renderView();
+}
+
+function afterRender() {
+  if (view === "final") {
+    const selG = $("#chartGroupSel");
+    const selR = $("#chartRoundSel");
+    if (selG) chartGid = Number(selG.value) || chartGid;
+    if (selR) chartRound = Number(selR.value) || 0;
+    if (typeof drawChart === "function") setTimeout(drawChart, 40);
+  }
+}
+
+/* ---------------- FINAL / CHART ---------------- */
+function finalHTML() {
+  if (chartGid == null) chartGid = activeGroup || 1;
+  if (!chartGid || !SCHOOL_OF[chartGid]) chartGid = 1;
+  if (chartRound < 0 || chartRound > 4) chartRound = 0;
+  const done = GROUPS.filter(g => getSession(g.id).round >= 5).length;
+  const groupOpts = GROUPS.map(g => '<option value="' + g.id + '" ' + (chartGid === g.id ? "selected" : "") + '>' + esc(schoolName(g.schoolId) + " · " + t("groupWord") + " " + g.id) + '</option>').join("");
+  const roundOpts = Array.from({ length: 5 }, (_, i) => '<option value="' + i + '" ' + (chartRound === i ? "selected" : "") + '>' + esc(t("roundWord") + " " + (i + 1)) + '</option>').join("");
+  const gallery = GROUPS.map(g => {
+    const s = getSession(g.id);
+    const isDone = s.round >= 5;
+    return '<button class="g-card ' + (isDone ? "done" : "") + '" data-action="pick-chart-group" data-gid="' + g.id + '">' +
+      '<span class="gtop"><span>' + esc(t("groupWord") + " " + g.id) + '</span><span>' + (isDone ? "✓" : s.round + "/5") + '</span></span>' +
+      '<small>' + esc(schoolName(g.schoolId)) + ' · ' + esc(isDone ? t("completed") : (s.round ? t("inProgress") : t("notStarted"))) + '</small>' +
+    '</button>';
+  }).join("");
+  return '<div class="page-head"><div><h1>' + esc(t("finalTitle")) + '</h1><p>' + esc(t("finalSub")) + '</p></div>' +
+      '<div class="stat" style="padding:10px 16px"><small>' + esc(t("statDone")) + '</small><b style="font-size:1.3rem">' + done + ' / 14</b></div></div>' +
+    '<div class="card" style="margin-bottom:16px"><h3>' + esc(t("convergence")) + '</h3><p class="muted">' + esc(t("convergenceSub")) + '</p>' +
+      '<div class="chart-controls">' +
+        '<select class="sel" id="chartGroupSel">' + groupOpts + '</select>' +
+        '<select class="sel" id="chartRoundSel">' + roundOpts + '</select>' +
+      '</div>' +
+      '<canvas id="chartCanvas" width="900" height="300"></canvas>' +
+      '<div class="legend-chart"><span><i style="background:var(--gold)"></i>' + esc(t("theoretical")) + '</span><span><i style="background:var(--accent-2)"></i>' + esc(t("experimental")) + '</span></div>' +
+    '</div>' +
+    '<div class="card"><h3>' + esc(t("groupStatus")) + '</h3><div class="gallery">' + gallery + '</div></div>';
+}
+
+function drawChart() {
+  const cvs = $("#chartCanvas");
+  if (!cvs) return;
+  const ch = challengeFor(chartGid || 1, chartRound || 0);
+  const w = cvs.clientWidth || 760;
+  const h = 300;
+  const dpr = window.devicePixelRatio || 1;
+  cvs.width = Math.round(w * dpr);
+  cvs.height = Math.round(h * dpr);
+  const ctx = cvs.getContext("2d");
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const cs = getComputedStyle(document.documentElement);
+  const lineColor = (cs.getPropertyValue("--line") || "rgba(148,163,184,.2)").trim();
+  const muteColor = (cs.getPropertyValue("--mute") || "#94a3b8").trim();
+  const accent = (cs.getPropertyValue("--accent-2") || "#38bdf8").trim();
+  const gold = (cs.getPropertyValue("--gold") || "#f59e0b").trim();
+  const ink = (cs.getPropertyValue("--ink") || "#f1f5f9").trim();
+  const pad = { l: 46, r: 16, t: 16, b: 28 };
+  const x0 = pad.l, y0 = pad.t, x1 = w - pad.r, y1 = h - pad.b;
+  const yOf = v => y1 - (v / 100) * (y1 - y0);
+
+  ctx.lineWidth = 1;
+  ctx.font = "600 10px 'JetBrains Mono', monospace";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  for (let v = 0; v <= 100; v += 25) {
+    const y = yOf(v);
+    ctx.strokeStyle = lineColor;
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+    ctx.fillStyle = muteColor;
+    ctx.fillText(v + "%", x0 - 8, y);
+  }
+  ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = muteColor;
+  ctx.fillText("1", x0, y1 + 18);
+  ctx.textAlign = "right";
+  ctx.fillText("300", x1, y1 + 18);
+
+  const total = 300;
+  let successes = 0;
+  const pts = [];
+  const p = ch.t / ch.n;
+  for (let i = 1; i <= total; i++) {
+    if (Math.random() < p) successes++;
+    pts.push({ x: x0 + ((i - 1) / (total - 1)) * (x1 - x0), y: yOf(successes / i * 100) });
+  }
+
+  ctx.save();
+  ctx.setLineDash([7, 6]);
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x0, yOf(ch.answer));
+  ctx.lineTo(x1, yOf(ch.answer));
+  ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = gold;
+  ctx.font = "800 11px 'JetBrains Mono', monospace";
+  ctx.textAlign = "left";
+  ctx.fillText((lang === "tr" ? "%" : "") + ch.answer + (lang === "en" ? "%" : ""), x0 + 6, yOf(ch.answer) - 7);
+
+  const grad = ctx.createLinearGradient(x0, 0, x1, 0);
+  grad.addColorStop(0, accent);
+  grad.addColorStop(1, "#10b981");
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = 2.6;
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  pts.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+  ctx.stroke();
+
+  const last = pts[pts.length - 1];
+  ctx.fillStyle = accent;
+  ctx.beginPath(); ctx.arc(last.x, last.y, 4, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = ink;
+  ctx.font = "800 12px 'Plus Jakarta Sans', sans-serif";
+  ctx.textAlign = "right";
+  const ex = Math.round(successes / total * 100);
+  ctx.fillText((lang === "tr" ? "%" : "") + ex + (lang === "en" ? "%" : ""), x1, Math.max(y0 + 12, last.y - 10));
+  ctx.strokeStyle = lineColor;
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
+}
+
+/* ---------------- CERTIFICATES LIST ---------------- */
+function certsHTML() {
+  const list = GROUPS.filter(g => {
+    if (!canEdit(g.id)) return false;
+    return getSession(g.id).round >= 5;
+  });
+  const tiles = list.map(g => {
+    const s = getSession(g.id);
+    const ready = !!(s.scratchOk && s.pythonOk);
+    return '<div class="cert-tile"><b>' + esc(schoolName(g.schoolId) + " · " + t("groupWord") + " " + g.id) + '</b>' +
+      (s.code ? '<code>' + esc(s.code) + '</code>' : '<small class="muted">' + esc(t("pending")) + '</small>') +
+      '<button class="btn g sm" data-action="open-cert" data-gid="' + g.id + '" ' + (ready ? "" : "disabled") + '>' + esc(t("openCert")) + '</button>' +
+    '</div>';
+  }).join("");
+  return '<div class="page-head"><div><h1>' + esc(t("certsTitle")) + '</h1><p>' + esc(t("certsSub")) + '</p></div></div>' +
+    (list.length ? '<div class="card"><div class="cert-grid">' + tiles + '</div></div>'
+      : '<div class="card"><p class="muted">' + esc(t("noCerts")) + '</p></div>');
+}
+
+/* ---------------- CERTIFICATE ---------------- */
+function makeCode(gid, s) {
+  const answers = s.answers || [];
+  const sum = answers.reduce((a, x) => a + (x.answer || 0), 0);
+  const str = gid + ":" + sum + ":" + answers.length + ":twinspace";
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  const body = (h % 46656).toString(36).toUpperCase().padStart(3, "0");
+  return "TP-" + String(gid).padStart(2, "0") + "-" + body;
+}
+
+function openCert(gid) {
+  gid = Number(gid) || activeGroup;
+  if (!gid) return;
+  if (!canEdit(gid)) { toast(t("groupLocked"), "bad"); return; }
+  const s = getSession(gid);
+  const ready = s.round >= 5 && !!s.scratchOk && !!s.pythonOk;
+  if (!ready) { toast(t("certLocked"), "bad"); return; }
+  let code = s.code;
+  if (!code) { code = makeCode(gid, s); saveSession(gid, { code: code }); }
+  certGid = gid;
+  drawCertificate(gid);
+  $("#certModal").classList.remove("hidden");
+}
+
+function closeCert() {
+  $("#certModal").classList.add("hidden");
+  certGid = null;
+}
+
+function wrapCentered(ctx, text, maxWidth, startY, lineHeight) {
+  const words = String(text).split(" ");
+  const lines = [];
+  let line = "";
+  words.forEach(word => {
+    const test = line ? line + " " + word : word;
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
+    else line = test;
+  });
+  if (line) lines.push(line);
+  lines.forEach((ln, i) => ctx.fillText(ln, 600, startY + i * lineHeight));
+  return startY + (lines.length - 1) * lineHeight;
+}
+
+function drawCertificate(gid) {
+  const cvs = $("#certCanvas");
+  if (!cvs) return;
+  const s = getSession(gid);
+  const W = 1200, H = 850;
+  cvs.width = W; cvs.height = H;
+  const ctx = cvs.getContext("2d");
+  if (!ctx) return;
+  const navy = "#14224a", gold = "#c9a227", muted = "#5b6a86", paper = "#fffdf8";
+  const school = schoolName(groupSchool(gid));
+  const groupLabel = t("groupWord") + " " + gid;
+  const avg = s.answers && s.answers.length ? Math.round(s.answers.reduce((a, x) => a + x.answer, 0) / s.answers.length) : 0;
+  const dateStr = new Date().toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
+
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 9;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.strokeStyle = navy;
+  ctx.lineWidth = 1.6;
+  ctx.strokeRect(45, 45, W - 90, H - 90);
+
+  ctx.fillStyle = gold;
+  [[54, 54], [W - 54, 54], [54, H - 54], [W - 54, H - 54]].forEach(pt => {
+    ctx.beginPath();
+    ctx.arc(pt[0], pt[1], 5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.beginPath();
+  ctx.arc(W / 2, 112, 40, 0, Math.PI * 2);
+  ctx.fillStyle = navy;
+  ctx.fill();
+  ctx.fillStyle = gold;
+  ctx.font = "800 25px 'Plus Jakarta Sans', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("TS", W / 2, 113);
+  ctx.textBaseline = "alphabetic";
+
+  ctx.fillStyle = gold;
+  ctx.font = "800 14px 'JetBrains Mono', monospace";
+  ctx.fillText(t("certProject"), W / 2, 188);
+
+  ctx.fillStyle = navy;
+  ctx.font = "800 45px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(t("certificateOf").toUpperCase(), W / 2, 256);
+
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 120, 282);
+  ctx.lineTo(W / 2 + 120, 282);
+  ctx.stroke();
+
+  ctx.fillStyle = muted;
+  ctx.font = "500 18px 'Plus Jakarta Sans', sans-serif";
+  wrapCentered(ctx, t("certBody"), 850, 330, 28);
+
+  ctx.fillStyle = navy;
+  ctx.font = "800 35px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(school + " · " + groupLabel, W / 2, 428);
+
+  const boxes = [
+    { label: t("certRoundsLabel"), value: "5 / 5" },
+    { label: t("certAvg"), value: (lang === "tr" ? "%" : "") + avg + (lang === "en" ? "%" : "") },
+    { label: t("certFile"), value: "sonuc.txt" }
+  ];
+  const bw = 250, bh = 86, gap = 20;
+  const startX = (W - (bw * 3 + gap * 2)) / 2;
+  boxes.forEach((b, i) => {
+    const x = startX + i * (bw + gap);
+    const y = 478;
+    ctx.fillStyle = "#f6f2e6";
+    ctx.strokeStyle = "rgba(201,162,39,.5)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, 12); else ctx.rect(x, y, bw, bh);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = muted;
+    ctx.font = "700 11px 'JetBrains Mono', monospace";
+    ctx.fillText(b.label.toUpperCase(), x + bw / 2, y + 28);
+    ctx.fillStyle = navy;
+    ctx.font = "800 24px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(b.value, x + bw / 2, y + 62);
+  });
+
+  ctx.fillStyle = gold;
+  ctx.font = "700 12px 'JetBrains Mono', monospace";
+  ctx.fillText((lang === "tr" ? "DOĞRULAMA KODU" : "VERIFICATION CODE") + ": " + (s.code || makeCode(gid, s)), W / 2, 612);
+
+  ctx.fillStyle = navy;
+  ctx.font = "800 13px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(t("certDate") + ": " + dateStr, W / 2, 638);
+
+  ctx.strokeStyle = "rgba(20,34,74,.45)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(180, 716); ctx.lineTo(470, 716); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(730, 716); ctx.lineTo(1020, 716); ctx.stroke();
+  ctx.fillStyle = muted;
+  ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(t("certSign"), 325, 738);
+  ctx.fillText(t("certCoord"), 875, 738);
+
+  ctx.fillStyle = "rgba(91,106,134,.8)";
+  ctx.font = "600 11px 'JetBrains Mono', monospace";
+  ctx.fillText("TwinSpace · " + (lang === "tr" ? "Olasılık & Kodlama" : "Probability & Coding") + " · 2026", W / 2, 790);
+}
+
+function downloadCert() {
+  if (!certGid) return;
+  const cvs = $("#certCanvas");
+  if (!cvs) return;
+  const a = document.createElement("a");
+  a.download = "sertifika-grup-" + certGid + ".png";
+  a.href = cvs.toDataURL("image/png");
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function printCert() {
+  if (!certGid) return;
+  const cvs = $("#certCanvas");
+  if (!cvs) return;
+  const data = cvs.toDataURL("image/png");
+  const w = window.open("", "_blank");
+  if (!w) { toast(t("certPrint") + " ✕", "bad"); return; }
+  w.document.write('<!DOCTYPE html><html><head><title>TwinSpace Certificate</title></head>' +
+    '<body style="margin:0;display:grid;place-items:center;background:#fff">' +
+    '<img src="' + data + '" style="width:100%;max-width:1200px" onload="window.print()">' +
+    '</body></html>');
+  w.document.close();
+}
+
+/* ---------------- BOOT ---------------- */
+function boot() {
+  applyTheme();
+  applyStatic();
+  // URL parametresinden okul ID'sini al ve otomatik seç
+  if (!auth) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const schoolFromUrl = urlParams.get('school');
+    if (schoolFromUrl) {
+      const sid = Number(schoolFromUrl);
+      if (schoolMeta(sid)) {
+        loginSchoolId = sid;
+      }
+    }
+  }
+  if (auth) {
+    if (auth.role !== "school" || !auth.schoolId || !schoolMeta(auth.schoolId)) {
+      auth = null;
+      try { localStorage.removeItem(LS.auth); } catch (e) {}
+    } else if (!activeGroup || !canEdit(activeGroup)) {
+      activeGroup = schoolMeta(auth.schoolId).groups[0];
+    }
+  }
+  if (auth) enterApp();
+  else renderLogin();
+  window.addEventListener("resize", function () {
+    if (view === "final") drawChart();
+  });
+}
+boot();
+</script>
+</body>
+</html>
