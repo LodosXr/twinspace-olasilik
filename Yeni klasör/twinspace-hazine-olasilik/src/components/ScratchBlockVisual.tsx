@@ -98,11 +98,6 @@ export function ScratchBlockVisual({
   )
 }
 
-interface scratch-block {
-  className: string
-  children: string
-}
-
 const scratchBlockStyles = `
 .scratch-block {
   border-radius: 8px;
